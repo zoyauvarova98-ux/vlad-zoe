@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Билет — Vlad &amp; Zoe</title>
+<link href="../assets/fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="ticket.css">
+<style>html,body{margin:0;background:transparent}body{padding:8mm;display:inline-block}</style>
+</head>
+<body>
+<div class="ticket" id="ticket">
+  <div class="paper">
+    <svg class="grain" aria-hidden="true"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .4  0 0 0 0 .36  0 0 0 0 .3  0 0 0 .5 -.15"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>
+  </div>
+  <div class="main">
+    <div class="art">
+      <img src="../assets/stage.webp" alt="">
+      <p class="l cap" style="margin:1.5mm 0 0">сцена открыта</p>
+    </div>
+    <div class="txt">
+      <p class="l kicker" style="margin:0">Vlad &amp; Zoe представляют</p>
+      <p class="h title" style="margin-bottom:0">Концерт</p>
+      <p class="s sub" style="margin-bottom:0">и&nbsp;вечер талантов</p>
+      <div class="grid">
+        <div><p class="l" style="margin:0">Дата</p><p class="h" style="margin:0">16.07.27</p></div>
+        <div><p class="l" style="margin:0">Начало</p><p class="h" style="margin:0">16:00</p></div>
+        <div><p class="l" style="margin:0">Зал</p><p class="h" style="margin:0">Академгородок</p></div>
+        <div><p class="l" style="margin:0">Место</p><p class="h" style="margin:0">партер</p></div>
+      </div>
+      <div class="guest"><span class="l">Гость</span><span class="line"><span class="s name" id="name">Анна Иванова</span></span></div>
+    </div>
+  </div>
+  <div class="perf"></div>
+  <div class="stub">
+    <p class="s mono" style="margin:0">V&amp;Z</p>
+    <p class="h vert" style="margin:0">Вход</p>
+    <div class="bars" id="bars"></div>
+    <div style="text-align:center"><p class="l no" style="margin:0">билет №</p><p class="num" style="margin:0" id="num">0716</p></div>
+  </div>
+</div>
+<script>
+const q = new URLSearchParams(location.search);
+if (q.get('blank')) document.body.classList.add('blank');
+if (q.get('name')) document.getElementById('name').textContent = q.get('name');
+if (q.get('no')) document.getElementById('num').textContent = q.get('no');
+const w = [2,1,3,1,1,2,1,3,2,1,2,1,1,3,1,2,1,1,2,3,1,2,1];
+document.getElementById('bars').innerHTML = w.map((x,i) => `<i style="width:${x*.32}mm;${i%2?'background:transparent':''}"></i>`).join('');
+</script>
+</body>
+</html>

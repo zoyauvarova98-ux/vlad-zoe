@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Билеты — Vlad &amp; Zoe</title>
+<link href="../assets/fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="ticket.css">
+<style>
+@page{size:A4;margin:0}
+html,body{margin:0;background:#fff}
+.page{position:relative;width:210mm;height:297mm;box-sizing:border-box;padding:13mm 10mm 11mm;display:flex;flex-direction:column;color:var(--ink);overflow:hidden}
+.head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:.3mm solid var(--ink);padding-bottom:2.4mm}
+.brand{font-size:5.4mm;letter-spacing:.24em;text-transform:uppercase;display:flex;align-items:baseline}
+.brand .s{font-size:9mm;color:var(--wine);letter-spacing:0;margin:0 .6mm;line-height:.4}
+.stack{display:flex;flex-direction:column;align-items:center;gap:7mm;margin-top:9mm}
+.slot{position:relative;zoom:.95}
+.slot .ticket{filter:none}
+.crop{position:absolute;width:4mm;height:4mm;border-color:#9a918b;border-style:solid;border-width:0}
+.crop.tl{left:-3mm;top:-3mm;border-left-width:.2mm;border-top-width:.2mm}
+.crop.tr{right:-3mm;top:-3mm;border-right-width:.2mm;border-top-width:.2mm}
+.crop.bl{left:-3mm;bottom:-3mm;border-left-width:.2mm;border-bottom-width:.2mm}
+.crop.br{right:-3mm;bottom:-3mm;border-right-width:.2mm;border-bottom-width:.2mm}
+.info{margin-top:auto;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:7mm;border-top:.3mm solid var(--ink);padding-top:4mm}
+.info h3{margin:0 0 2mm;font:400 4.4mm/1 Marcellus,Forum,serif;letter-spacing:.08em;text-transform:uppercase}
+.info p,.info li{margin:0;font:300 3mm/1.5 Rubik,sans-serif}
+.info ul{list-style:none;margin:0;padding:0}
+.info li{display:flex;gap:2.4mm}
+.info li b{font:400 3.3mm/1.4 Marcellus,Forum,serif;color:var(--wine);flex:0 0 10mm}
+.bye{margin-top:5mm;text-align:center;font-size:11mm;color:var(--wine)}
+.compact .info{grid-template-columns:1fr;gap:1.5mm;padding-top:2.6mm}
+.compact .info h3,.compact .bye{display:none}
+body.blank .name,body.blank .num{visibility:hidden}
+.bl{display:inline-block;width:0;height:0;vertical-align:baseline}
+</style>
+</head>
+<body>
+<div class="page" id="page">
+  <div class="head">
+    <span class="h brand">Vlad<span class="s">&amp;</span>Zoe</span>
+    <span class="l" style="font-size:2mm">Билеты на&nbsp;премьеру · 16 июля 2027 · Академгородок</span>
+  </div>
+  <div class="stack" id="stack"></div>
+  <div class="info">
+    <div class="full-only">
+      <h3>Афиша дня</h3>
+      <ul>
+        <li><b>16:00</b><span>Венчание. Храм Всех святых, в&nbsp;земле Российской просиявших</span></li>
+        <li><b>17:30</b><span>Фойе: первые бокалы и&nbsp;бутерброды с&nbsp;икрой</span></li>
+        <li><b>18:00</b><span>Концерт в&nbsp;трёх отделениях</span></li>
+        <li><b>20:00</b><span>Вечер для своих</span></li>
+      </ul>
+    </div>
+    <div class="full-only">
+      <h3>Как пройти</h3>
+      <p>Распечатайте и&nbsp;вырежьте по&nbsp;меткам или просто покажите билет на&nbsp;телефоне. У&nbsp;входа вас ждёт номерок: он&nbsp;подскажет место в&nbsp;зале.</p>
+    </div>
+    <div class="full-only">
+      <h3>Вопросы</h3>
+      <p>Организатор вечера Александра ответит на&nbsp;всё о&nbsp;дороге, времени и&nbsp;номерах.</p>
+      <p style="margin-top:1.5mm">+7 000 000-00-00 · WhatsApp</p>
+    </div>
+    <p class="compact-only l" style="display:none;font-size:2mm;line-height:1.7">16:00 венчание · 17:30 фойе · 18:00 концерт · 20:00 вечер для своих · вопросы — Александре, +7 000 000-00-00</p>
+  </div>
+  <p class="s bye">до&nbsp;встречи в&nbsp;зале</p>
+</div>
+<script>
+const q = new URLSearchParams(location.search);
+const names = (q.get('names') || 'Анна Иванова|Пётр Иванов').split('|');
+const n = Number(q.get('n') || names.length);
+if (q.get('blank')) document.body.classList.add('blank');
+const w = [2,1,3,1,1,2,1,3,2,1,2,1,1,3,1,2,1,1,2,3,1,2,1];
+const bars = w.map((x,i) => `<i style="width:${x*.32}mm;${i%2?'background:transparent':''}"></i>`).join('');
+const ticket = (name, no) => `
+<div class="slot"><span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+<div class="ticket">
+  <div class="paper"><svg class="grain" aria-hidden="true"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .4  0 0 0 0 .36  0 0 0 0 .3  0 0 0 .35 -.12"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg></div>
+  <div class="main">
+    <div class="art"><img src="../assets/stage.webp" alt=""><p class="l cap" style="margin:1.5mm 0 0">сцена открыта</p></div>
+    <div class="txt">
+      <p class="l kicker" style="margin:0">Vlad &amp; Zoe представляют</p>
+      <p class="h title" style="margin-bottom:0">Концерт</p>
+      <p class="s sub" style="margin-bottom:0">и&nbsp;вечер талантов</p>
+      <div class="grid">
+        <div><p class="l" style="margin:0">Дата</p><p class="h" style="margin:0">16.07.27</p></div>
+        <div><p class="l" style="margin:0">Начало</p><p class="h" style="margin:0">16:00</p></div>
+        <div><p class="l" style="margin:0">Зал</p><p class="h" style="margin:0">Академгородок</p></div>
+        <div><p class="l" style="margin:0">Место</p><p class="h" style="margin:0">партер</p></div>
+      </div>
+      <div class="guest"><span class="l">Гость</span><span class="line"><span class="s name">${name}<i class="bl"></i></span></span></div>
+    </div>
+  </div>
+  <div class="perf"></div>
+  <div class="stub">
+    <p class="s mono" style="margin:0">V&amp;Z</p>
+    <p class="h vert" style="margin:0">Вход</p>
+    <div class="bars">${bars}</div>
+    <div style="text-align:center"><p class="l no" style="margin:0">билет №</p><p class="num" style="margin:0">${no}<i class="bl"></i></p></div>
+  </div>
+</div></div>`;
+document.getElementById('stack').innerHTML = Array.from({length:n}, (_, i) => ticket(names[i] || '', String(716 + i).padStart(4, '0'))).join('');
+if (n >= 3) {
+  document.getElementById('page').classList.add('compact');
+  document.querySelectorAll('.full-only').forEach(e => e.style.display = 'none');
+  document.querySelector('.compact-only').style.display = 'block';
+}
+// координаты для PDF (мм от левого верхнего угла страницы)
+window.layout = () => {
+  const px = 96 / 25.4, P = document.getElementById('page').getBoundingClientRect();
+  return [...document.querySelectorAll('.slot')].map(s => {
+    const line = s.querySelector('.line').getBoundingClientRect();
+    const nb = s.querySelector('.name .bl').getBoundingClientRect();
+    const num = s.querySelector('.num').getBoundingClientRect();
+    const numb = s.querySelector('.num .bl').getBoundingClientRect();
+    const nameFs = parseFloat(getComputedStyle(s.querySelector('.name')).fontSize);
+    const numFs = parseFloat(getComputedStyle(s.querySelector('.num')).fontSize);
+    const z = .95;
+    return {
+      name: { x: (line.left - P.left) / px, baseline: (nb.top - P.top) / px, maxW: line.width / px, size: nameFs * z / px },
+      num: { cx: (num.left + num.width / 2 - P.left) / px, baseline: (numb.top - P.top) / px, size: numFs * z / px }
+    };
+  });
+};
+</script>
+</body>
+</html>
