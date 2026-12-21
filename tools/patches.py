@@ -201,3 +201,5 @@ tpl = rep(tpl, '<span class="l" style="font-size:9px">{{musicShort}}</span>\n   
           '      </button>')
 helmet = rep(helmet, '.rec-hint{position:absolute;top:calc(100% + 2px);right:clamp(22px,4vw,64px);', '.rec-hint{position:absolute;top:calc(100% - 4px);right:calc(100% - 30px);')
 helmet = rep(helmet, ' .host-row>div{flex:none!important}', ' .pin-d .lamp-in{height:46px!important}.host-row>div{flex:none!important}')
+# afisha drawings: no paper box behind them, so the line shows through the white
+tpl = rep(tpl, 'object-fit:contain;flex:0 0 auto;background:#fdfcfa;mix-blend-mode:multiply">', 'object-fit:contain;flex:0 0 auto;mix-blend-mode:multiply">')

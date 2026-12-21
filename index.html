@@ -241,7 +241,7 @@ p,label{text-wrap:pretty}.h,.s{text-wrap:balance}
       <div style="position:relative;display:flex;flex-direction:column;gap:clamp(48px,7vw,90px)">
         <template v-for="r in route">
           <div class="rv" :style="`display:flex;flex-wrap:wrap;align-items:center;gap:16px clamp(24px,4vw,56px);justify-content:${r.side}`">
-            <img :src="r.img" alt="" aria-hidden="true" style="width:clamp(140px,17vw,240px);max-height:clamp(120px,14vw,200px);object-fit:contain;flex:0 0 auto;background:#fdfcfa;mix-blend-mode:multiply">
+            <img :src="r.img" alt="" aria-hidden="true" style="width:clamp(140px,17vw,240px);max-height:clamp(120px,14vw,200px);object-fit:contain;flex:0 0 auto;mix-blend-mode:multiply">
             <div style="max-width:380px;background:#fdfcfa;padding:6px 0">
               <p class="s" style="margin:0;font-size:clamp(52px,5vw,76px);line-height:.9;color:#4a0710">{{r.time}}</p>
               <p class="h" style="margin:8px 0 0;font-size:clamp(24px,2.4vw,32px);line-height:1.1;letter-spacing:.06em;text-transform:uppercase">{{r.t}}</p>
