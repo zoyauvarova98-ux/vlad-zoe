@@ -67,7 +67,7 @@ page = f'''<!doctype html>
 <div id="app" v-cloak>
 {tpl}
 </div>
-<audio id="music" src="assets/music.mp3" preload="none" loop></audio>
+<audio id="music" src="assets/music.mp3" preload="metadata" loop></audio>
 <script src="assets/petite-vue.js"></script>
 <script src="app.js"></script>\n<script src="assets/anim.js"></script>
 <script>
