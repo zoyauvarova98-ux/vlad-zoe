@@ -1,13 +1,15 @@
 // Музыка по пластинке и отправка анкеты-билета.
 
 (function () {
-  const audio = document.getElementById('music');
+  let audio = null;
+  const el = () => (audio = audio || document.getElementById('music'));
   let setPlaying = null;
 
   // Пластинка в шапке и большая пластинка в финале
   window.__music = function (wantPlay, set) {
     setPlaying = set;
-    if (!audio) return;
+    if (!el()) return;
+    if (!audio.dataset.bound) { audio.dataset.bound = 1; audio.addEventListener('error', () => { if (setPlaying) setPlaying(false); }); }
     if (wantPlay) {
       audio.volume = 0;
       const p = audio.play();
@@ -33,12 +35,11 @@
 
   // Если вкладку свернули, музыку ставим на паузу
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden && audio && !audio.paused) {
+    if (document.hidden && el() && !audio.paused) {
       audio.pause();
       if (setPlaying) setPlaying(false);
     }
   });
-  if (audio) audio.addEventListener('error', () => { if (setPlaying) setPlaying(false); });
 
   // Анкета → Google Таблица → письмо с билетами
   window.__sendForm = async function (comp, form) {

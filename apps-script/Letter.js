@@ -29,10 +29,10 @@ function buildLetterHtml(d) {
          </td></tr></table>
        </td></tr>` : '';
 
-  const afisha = [['16:00', 'Венчание', 'Храм Всех святых, в земле Российской просиявших'], ['17:30', 'Фойе', 'Первые бокалы и бутерброды с икрой'], ['18:00', 'Концерт', 'Три отделения, около двух часов'], ['20:00', 'Вечер для своих', 'Музыка, разговоры, танцы']]
+  const afisha = [['~16:00', 'Венчание', 'Храм Всех святых, в земле Российской просиявших. Для самых близких'], ['~17:30', 'Фойе', 'Встречаемся и поднимаем первые бокалы'], ['~18:00', 'Концерт', 'Три отделения музыки и творчества'], ['~20:00', 'Вечер для своих', 'Танцы, разговоры и музыка без спешки']]
     .map(([t, h, s]) => `
       <tr>
-        <td valign="top" style="padding:10px 16px 10px 0;width:64px;font:22px/1 ${serif};color:${wine}">${t}</td>
+        <td valign="top" style="padding:10px 16px 10px 0;width:74px;font:22px/1 ${serif};color:${wine}">${t}</td>
         <td valign="top" style="padding:10px 0;border-bottom:1px solid #e4ddd3"><span style="font:17px/1.2 ${serif};letter-spacing:1px;text-transform:uppercase;color:${ink}">${h}</span><br><span style="font:300 14px/1.5 ${sans};color:${soft}">${nb(s)}</span></td>
       </tr>`).join('');
 

@@ -145,3 +145,59 @@ helmet = rep(helmet, ' .host-row{text-align:center}', ' .host-row>div{flex:none!
 # door leaf must be refitted together with its drawn outline
 tpl = rep(tpl, '<path d="M10 10H190V290H10Z" fill="{{d.door}}" data-door-fill="{{d.i}}"></path>',
           '<path d="M10 10H190V290H10Z" data-fit data-d="M10 10L190 10L190 290L10 290Z" fill="{{d.door}}" data-door-fill="{{d.i}}"></path>')
+
+# ======== round 4 ========
+# afisha: no subtitle line
+tpl = rep(tpl, '\n      <span class="l" style="flex:1 0 100%;margin-top:10px;opacity:.6">16 июля · места сообщим позже</span>', '')
+# afisha copy; times are approximate for now
+script = rep(script, "{ img: 'assets/church.webp', time: '16:00', t: 'Венчание', d: nb('Храм Всех святых, в земле Российской просиявших. Только для своих.'), side: 'flex-start' }",
+                     "{ img: 'assets/church.webp', time: '~16:00', t: 'Венчание', d: nb('Храм Всех святых, в земле Российской просиявших. Для самых близких'), heart: true, side: 'flex-start' }")
+script = rep(script, "time: '17:30', t: 'Фойе', d: nb('Собираемся, поднимаем первые бокалы и закусываем бутербродом с икрой.'),",
+                     "time: '~17:30', t: 'Фойе', d: nb('Встречаемся, обнимаемся и поднимаем первые бокалы. Адрес сообщим позже.'),")
+script = rep(script, "time: '18:00', t: 'Концерт', d: nb('Третий звонок, гаснет свет, поднимается занавес. Три отделения, около двух часов.'),",
+                     "time: '~18:00', t: 'Концерт', d: nb('Третий звонок, гаснет свет, поднимается занавес: три отделения музыки и творчества. Адрес сообщим позже.'),")
+script = rep(script, "time: '20:00', t: 'Вечер для своих', d: nb('Музыка, разговоры, танцы для тех, кто захочет. Просто побыть вместе.'),",
+                     "time: '~20:00', t: 'Вечер для своих', d: nb('Когда стихнут аплодисменты, остаёмся вместе: танцы, разговоры и музыка без спешки.'),")
+tpl = rep(tpl, '<p style="margin:8px 0 0;max-width:320px">{{r.d}}</p>',
+          '<p style="margin:8px 0 0;max-width:320px">{{r.d}}<sc-if value="{{r.heart}}" hint-placeholder-val="{{ false }}">&nbsp;<svg viewBox="0 0 24 22" aria-label="с любовью" role="img" style="display:inline-block;width:17px;height:16px;vertical-align:-2px"><path d="M12 20C6 15.6 2 12 2 7.6 2 4.6 4.4 2.4 7.2 2.4 9.4 2.4 11 3.6 12 5.4 13 3.6 14.6 2.4 16.8 2.4 19.6 2.4 22 4.6 22 7.6 22 12 18 15.6 12 20Z" fill="none" stroke="#4a0710" stroke-width="1.5" stroke-linejoin="round" filter="url(#pencil)"></path></svg></sc-if></p>')
+# programme intro: one flowing sentence instead of three short ones
+tpl = rep(tpl, 'Вечер в&nbsp;трёх отделениях с&nbsp;двумя антрактами. Живая музыка, номера друзей и&nbsp;семьи. Программа пополняется до&nbsp;самой премьеры.',
+          'Три отделения и&nbsp;два антракта, живая музыка и&nbsp;номера друзей и&nbsp;семьи, а&nbsp;программа будет пополняться до&nbsp;самой премьеры.')
+
+# backstage: the heading no longer slides with the scroll
+tpl = rep(tpl, '<div class="stick-col" style="flex:1 1 260px;align-self:flex-start;position:sticky;top:110px;padding-top:clamp(20px,4vw,60px)">',
+          '<div style="flex:1 1 260px;align-self:flex-start;padding-top:clamp(20px,4vw,60px)">')
+
+# lamps: standing on headings and lines, softly glowing; no more floating
+tpl = _re.sub(r'\s*<img class="lamp lamp-[abc]"[^>]*>', '', tpl)
+assert 'class="lamp ' not in tpl
+helmet = rep(helmet, '@keyframes lampin', '.lamp-in{display:block;flex:none;width:auto;animation:glow 3.4s ease-in-out infinite alternate}\n@keyframes lampin')
+helmet = rep(helmet, '.lamp,.rec,', '.lamp,.lamp-in,.rec,')
+tpl = rep(tpl, '<p class="h" style="margin:0;font-size:clamp(44px,6vw,92px);line-height:.95;letter-spacing:.06em;text-transform:uppercase">Закулисье</p>',
+          '<p class="h" style="margin:0;font-size:clamp(44px,6vw,92px);line-height:.95;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:flex-end;gap:.18em">Закулисье<img class="lamp-in" src="assets/lamp-a.webp" alt="" aria-hidden="true" style="height:1.1em;transform:translateY(.06em)"></p>')
+tpl = rep(tpl, '<p class="h" style="margin:0;font-size:clamp(56px,8vw,128px);line-height:.92;letter-spacing:.02em">Костюмерная</p>',
+          '<p class="h" style="margin:0;font-size:clamp(56px,8vw,128px);line-height:.92;letter-spacing:.02em;display:flex;justify-content:center;align-items:flex-end;gap:.14em"><img class="lamp-in hide-m" src="assets/lamp-b.webp" alt="" aria-hidden="true" style="height:.9em;transform:translateY(.04em)">Костюмерная</p>')
+tpl = rep(tpl, '<div class="rv" style="border-top:1px solid #1f1b1a;padding-top:18px"><p class="h" style="margin:0;font-size:clamp(24px,2.2vw,30px);letter-spacing:.06em;text-transform:uppercase">Буфет</p>',
+          '<div class="rv" style="position:relative;border-top:1px solid #1f1b1a;padding-top:18px"><img class="lamp-in" src="assets/lamp-c.webp" alt="" aria-hidden="true" style="position:absolute;right:4px;bottom:100%;height:clamp(64px,6vw,86px)"><p class="h" style="margin:0;font-size:clamp(24px,2.2vw,30px);letter-spacing:.06em;text-transform:uppercase">Буфет</p>')
+
+# doors: same drawing animation, ragged hand-made edge like before
+tpl = rep(tpl, '<filter id="wc"', '<filter id="rough" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".08" numOctaves="3" seed="11"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="6"></feDisplacementMap></filter>\n  <filter id="wc"')
+tpl = rep(tpl, '<g fill="none" stroke="#1f1b1a" stroke-linecap="round" stroke-linejoin="round" filter="url(#pencil)"><path data-draw="door"',
+          '<g fill="none" stroke="#1f1b1a" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"><path data-draw="door"')
+tpl = rep(tpl, 'data-d="M6 9C60 7 130 9.5 194 7.5L192.5 293C130 294.5 70 292 7.5 294L6 9" stroke-width="1.6"', 'data-d="M6 9C60 7 130 9.5 194 7.5L192.5 293C130 294.5 70 292 7.5 294L6 9" stroke-width="2.6"')
+tpl = rep(tpl, 'data-d="M11 5C70 4 140 6 190 4.6L196 288" stroke-width=".8" opacity=".55"', 'data-d="M11 5C70 4 140 6 190 4.6L196 288" stroke-width="1.1" opacity=".6"')
+tpl = rep(tpl, ' 29.4 130.4L30 34" stroke-width="1.1"', ' 29.4 130.4L30 34" stroke-width="1.9"')
+tpl = rep(tpl, ' 30.4 268.4L29.6 156" stroke-width="1.1"', ' 30.4 268.4L29.6 156" stroke-width="1.9"')
+tpl = rep(tpl, '152.6 148 154 146 156 146" stroke-width="1.3"', '152.6 148 154 146 156 146" stroke-width="2"')
+tpl = rep(tpl, 'data-d="M10 10L190 10L190 290L10 290Z" fill="{{d.door}}" data-door-fill', 'data-d="M10 10L190 10L190 290L10 290Z" fill="{{d.door}}" filter="url(#rough)" data-door-fill')
+
+# music hint: lives inside the record button so the arrow lands on the record
+tpl = _re.sub(r'  <div class="\{\{hintCls\}\}" aria-hidden="true">.*?</svg></div>\n', '', tpl, flags=_re.S)
+tpl = rep(tpl, '<button onClick="{{toggleMusic}}" aria-pressed="{{playing}}" aria-label="{{musicLabel}}" style="min-width:44px;min-height:44px;display:flex;',
+          '<button onClick="{{toggleMusic}}" aria-pressed="{{playing}}" aria-label="{{musicLabel}}" style="position:relative;min-width:44px;min-height:44px;display:flex;')
+tpl = rep(tpl, '<span class="l" style="font-size:9px">{{musicShort}}</span>\n      </button>',
+          '<span class="l" style="font-size:9px">{{musicShort}}</span>\n'
+          '        <span class="{{hintCls}}" aria-hidden="true"><span class="s" style="font-size:clamp(34px,3vw,44px);white-space:nowrap;margin-top:26px">включите музыку</span><svg viewBox="0 0 60 60" style="width:40px;height:40px;overflow:visible;flex:none"><path d="M4 54C22 52 34 42 40 10M31 17l9-9 6 11" fill="none" stroke="#4a0710" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" filter="url(#pencil)"></path></svg></span>\n'
+          '      </button>')
+helmet = rep(helmet, '.rec-hint{position:absolute;top:calc(100% + 2px);right:clamp(22px,4vw,64px);', '.rec-hint{position:absolute;top:calc(100% - 4px);right:calc(100% - 30px);')
+helmet = rep(helmet, ' .host-row>div{flex:none!important}', ' .pin-d .lamp-in{height:46px!important}.host-row>div{flex:none!important}')

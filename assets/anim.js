@@ -62,7 +62,12 @@
     document.querySelectorAll('path[data-draw]').forEach(p => drawn.push({ p, kind: p.dataset.draw, an: null, len: 0, done: false }));
     layoutDraw();
     // линии на афише и в закулисье — по ходу прокрутки
-    drawn.filter(o => o.kind === 'scroll').forEach(o => items.push({ upd: () => { if (o.an) o.an.currentTime = 1000 * progress(o.p.ownerSVGElement, .95, .25); } }));
+    drawn.filter(o => o.kind === 'scroll').forEach(o => items.push({ upd: () => {
+      // кончик линии идёт чуть ниже середины экрана: рисуется ровно там, куда смотрите
+      if (!o.an) return;
+      const r = o.p.ownerSVGElement.getBoundingClientRect();
+      o.an.currentTime = 1000 * clamp((vh() * .62 - r.top) / Math.max(r.height, 1));
+    } }));
     // кружки вокруг дат — когда календарь на экране
     once(document.getElementById('daty'), () => drawn.filter(o => o.kind === 'cal').forEach(o => play(o, 1700, Number(o.p.dataset.delay || 0) * 1000)));
     // двери — одна за другой
@@ -135,6 +140,8 @@
   }
 
   // ждём, пока страница соберётся (petite-vue) и загрузятся шрифты
-  const go = () => requestAnimationFrame(() => requestAnimationFrame(start));
+  let tries = 0;
+  const ready = () => document.querySelector('.rv') && document.querySelector('path[data-d]');
+  const go = () => { if (ready() || tries++ > 40) requestAnimationFrame(() => requestAnimationFrame(start)); else setTimeout(go, 250); };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else addEventListener('load', go);
 })();

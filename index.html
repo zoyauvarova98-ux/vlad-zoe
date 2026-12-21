@@ -39,7 +39,7 @@ a{color:#4a0710}a:hover{color:#2a0308}
 .flip{animation:flip 1.6s cubic-bezier(.5,0,.3,1) 1s both}
 .spin{animation:spin 6s linear infinite}
 .rec{animation:spin 9s linear infinite}.rec.fast{animation-duration:2.2s}
-.rec-hint{position:absolute;top:calc(100% + 2px);right:clamp(22px,4vw,64px);display:flex;align-items:flex-start;gap:4px;pointer-events:none;color:#4a0710;opacity:0;animation:hintIn 7s ease 3.6s both}
+.rec-hint{position:absolute;top:calc(100% - 4px);right:calc(100% - 30px);display:flex;align-items:flex-start;gap:4px;pointer-events:none;color:#4a0710;opacity:0;animation:hintIn 7s ease 3.6s both}
 .rec-hint.gone{animation:none;opacity:0;transition:opacity .4s}
 @keyframes hintIn{0%{opacity:0;transform:translateY(6px)}10%,78%{opacity:1;transform:none}100%{opacity:0}}
 .nav-d{display:flex}.burger{display:none}
@@ -69,7 +69,7 @@ a{color:#4a0710}a:hover{color:#2a0308}
  .bs-line{height:60px!important;margin-top:24px!important}
  .doors{flex-direction:column;align-items:center;gap:34px!important}.doors>div{flex:none!important;width:min(190px,52vw)}
  .host-pic{max-width:160px!important;order:-1;align-self:center}
- .host-row>div{flex:none!important}.host-row{text-align:center}.host-links{justify-content:center}.host-row .host-line{margin:0 auto}
+ .pin-d .lamp-in{height:46px!important}.host-row>div{flex:none!important}.host-row{text-align:center}.host-links{justify-content:center}.host-row .host-line{margin:0 auto}
  .sec{padding-inline:24px!important}
 }
 .cal-m{display:none}
@@ -77,6 +77,7 @@ a{color:#4a0710}a:hover{color:#2a0308}
 @keyframes sway{to{transform:rotate(calc(var(--r,0deg) + 4deg))}}
 @keyframes glow{from{filter:drop-shadow(0 0 0 rgba(255,196,120,0))}to{filter:drop-shadow(0 6px 18px rgba(255,190,110,.75))}}
 
+.lamp-in{display:block;flex:none;width:auto;animation:glow 3.4s ease-in-out infinite alternate}
 @keyframes lampin{from{opacity:0;transform:translateY(-40px)}to{opacity:1;transform:none}}
 .pg{position:absolute;inset:-3px;width:calc(100% + 6px);height:calc(100% + 6px);overflow:visible;pointer-events:none}
 @media (max-width:700px){
@@ -94,7 +95,7 @@ input:focus,button:focus-visible,a:focus-visible{outline:2px solid #4a0710;outli
 .go16,.go7{animation:draw 2.2s cubic-bezier(.45,.05,.3,1) forwards}
 .go7{animation-delay:2.4s;animation-duration:1.6s}
 p,label{text-wrap:pretty}.h,.s{text-wrap:balance}
-@media (prefers-reduced-motion: reduce){.wait,.go16,.go7{stroke-dashoffset:0!important}.lamp,.rec,.rec-hint,.open-up,.go16,.go7,.cl,.in,.rv,.dr,.ln,.run,.hint,.flip,.spin{animation:none!important}.door,.acc{transition:none}}
+@media (prefers-reduced-motion: reduce){.wait,.go16,.go7{stroke-dashoffset:0!important}.lamp,.lamp-in,.rec,.rec-hint,.open-up,.go16,.go7,.cl,.in,.rv,.dr,.ln,.run,.hint,.flip,.spin{animation:none!important}.door,.acc{transition:none}}
 </style>
 <style>[v-cloak]{display:none}</style>
 <script src="config.js"></script>
@@ -105,6 +106,7 @@ p,label{text-wrap:pretty}.h,.s{text-wrap:balance}
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
   <filter id="pencil"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="2"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="2.4"></feDisplacementMap></filter>
   <filter id="brush" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="3" seed="9"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="9"></feDisplacementMap></filter>
+  <filter id="rough" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".08" numOctaves="3" seed="11"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="6"></feDisplacementMap></filter>
   <filter id="wc" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="7"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="22"></feDisplacementMap></filter>
 </svg>
 <svg aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;opacity:.22;pointer-events:none;z-index:1;mix-blend-mode:multiply"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3"></feTurbulence><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .35  0 0 0 0 .35  0 0 0 .35 -.12"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#grain)"></rect></svg>
@@ -125,16 +127,16 @@ p,label{text-wrap:pretty}.h,.s{text-wrap:balance}
       <a href="#bilet" style="text-decoration:none;min-height:44px;display:flex;align-items:center">Билет →</a>
     </nav>
     <div style="display:flex;align-items:center;gap:6px">
-      <button @click="toggleMusic" :aria-pressed="playing" :aria-label="musicLabel" style="min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;background:none;border:0;padding:0 4px;cursor:pointer;color:inherit">
+      <button @click="toggleMusic" :aria-pressed="playing" :aria-label="musicLabel" style="position:relative;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;background:none;border:0;padding:0 4px;cursor:pointer;color:inherit">
         <svg viewBox="0 0 40 40" aria-hidden="true" :class="spinCls" style="width:30px;height:30px"><g fill="none" stroke="#1f1b1a" stroke-linecap="round" filter="url(#pencil)"><circle cx="20" cy="20" r="17" stroke-width="1.6"></circle><circle cx="20" cy="20" r="13" stroke-width=".7"></circle><circle cx="20" cy="20" r="10" stroke-width=".7"></circle><path d="M8 14a14 14 0 0 1 6-6" stroke-width="1.2"></path></g><circle cx="20" cy="20" r="6" fill="#1f1b1a"></circle><circle cx="20" cy="20" r="1.4" fill="#fdfcfa"></circle></svg>
         <span class="l" style="font-size:9px">{{musicShort}}</span>
+        <span :class="hintCls" aria-hidden="true"><span class="s" style="font-size:clamp(34px,3vw,44px);white-space:nowrap;margin-top:26px">включите музыку</span><svg viewBox="0 0 60 60" style="width:40px;height:40px;overflow:visible;flex:none"><path d="M4 54C22 52 34 42 40 10M31 17l9-9 6 11" fill="none" stroke="#4a0710" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" filter="url(#pencil)"></path></svg></span>
       </button>
       <button class="burger" @click="toggleMenu" :aria-expanded="menuOpen" aria-label="Меню" style="min-width:44px;min-height:44px;align-items:center;justify-content:center;background:none;border:0;cursor:pointer;padding:0">
         <svg viewBox="0 0 30 20" aria-hidden="true" style="width:28px"><g stroke="#1f1b1a" stroke-width="1.6" stroke-linecap="round" filter="url(#pencil)"><path :d="burgerA"></path><path :d="burgerB"></path><path :d="burgerC"></path></g></svg>
       </button>
     </div>
   </div>
-  <div :class="hintCls" aria-hidden="true"><span class="s" style="font-size:clamp(34px,3vw,44px);white-space:nowrap;margin-top:24px">включите музыку</span><svg viewBox="0 0 60 60" style="width:44px;height:44px;overflow:visible"><path d="M6 52C20 50 36 40 44 14M36 20l8-8 5 10" fill="none" stroke="#4a0710" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#pencil)"></path></svg></div>
   <template v-if="menuIsOpen">
     <nav aria-label="Разделы" style="position:absolute;left:0;right:0;top:100%;z-index:7;background:#fdfcfa;border-bottom:1px solid #1f1b1a;padding:10px clamp(22px,4vw,64px) 26px;display:flex;flex-direction:column">
       <template v-for="m in menu"><a :href="m.href" @click="m.close" class="h" style="min-height:52px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(31,27,26,.15);font-size:26px;letter-spacing:.08em;text-transform:uppercase;color:inherit;text-decoration:none">{{m.t}}<span class="s" style="font-size:34px;color:#4a0710;text-transform:none">{{m.s}}</span></a></template>
@@ -233,7 +235,6 @@ p,label{text-wrap:pretty}.h,.s{text-wrap:balance}
     <div class="rv" style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0 clamp(16px,2vw,28px)">
       <span class="h" style="font-size:clamp(56px,8vw,128px);line-height:.95;letter-spacing:.06em;text-transform:uppercase">Афиша</span>
       <span class="s" style="font-size:clamp(60px,6.6vw,108px);color:#4a0710">дня</span>
-      <span class="l" style="flex:1 0 100%;margin-top:10px;opacity:.6">16 июля · места сообщим позже</span>
     </div>
     <div style="position:relative;margin-top:clamp(40px,6vw,80px)">
       <svg viewBox="0 0 1200 1000" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><g fill="none" stroke="#1f1b1a" stroke-linecap="round" filter="url(#pencil)" opacity=".85"><path data-draw="scroll" data-d="M700 60C900 70 1020 150 900 235S380 230 300 300 420 420 640 470 1080 520 1000 640 520 720 420 780 380 900 560 960" stroke-width="3.2"></path><path data-draw="scroll" data-d="M704 66C906 78 1026 158 904 243S386 238 306 308 426 428 646 478" stroke-width="1.4" opacity=".6"></path></g></svg>
@@ -244,7 +245,7 @@ p,label{text-wrap:pretty}.h,.s{text-wrap:balance}
             <div style="max-width:380px;background:#fdfcfa;padding:6px 0">
               <p class="s" style="margin:0;font-size:clamp(52px,5vw,76px);line-height:.9;color:#4a0710">{{r.time}}</p>
               <p class="h" style="margin:8px 0 0;font-size:clamp(24px,2.4vw,32px);line-height:1.1;letter-spacing:.06em;text-transform:uppercase">{{r.t}}</p>
-              <p style="margin:8px 0 0;max-width:320px">{{r.d}}</p>
+              <p style="margin:8px 0 0;max-width:320px">{{r.d}}<template v-if="r.heart">&nbsp;<svg viewBox="0 0 24 22" aria-label="с любовью" role="img" style="display:inline-block;width:17px;height:16px;vertical-align:-2px"><path d="M12 20C6 15.6 2 12 2 7.6 2 4.6 4.4 2.4 7.2 2.4 9.4 2.4 11 3.6 12 5.4 13 3.6 14.6 2.4 16.8 2.4 19.6 2.4 22 4.6 22 7.6 22 12 18 15.6 12 20Z" fill="none" stroke="#4a0710" stroke-width="1.5" stroke-linejoin="round" filter="url(#pencil)"></path></svg></template></p>
             </div>
           </div>
         </template>
@@ -261,7 +262,7 @@ p,label{text-wrap:pretty}.h,.s{text-wrap:balance}
       <span class="s" style="font-size:clamp(56px,6vw,100px);color:#fdfcfa;opacity:.85">концерта</span>
     </div>
     <div class="rv cd-row" style="margin-top:clamp(28px,3vw,44px);display:flex;flex-wrap:wrap;gap:28px clamp(32px,5vw,80px);align-items:flex-start;border-top:1px solid rgba(245,241,235,.3);padding-top:24px">
-      <p class="h" style="margin:0;flex:1 1 420px;max-width:820px;font-size:clamp(20px,2vw,28px);line-height:1.35;letter-spacing:.02em">Вечер в&nbsp;трёх отделениях с&nbsp;двумя антрактами. Живая музыка, номера друзей и&nbsp;семьи. Программа пополняется до&nbsp;самой премьеры.</p>
+      <p class="h" style="margin:0;flex:1 1 420px;max-width:820px;font-size:clamp(20px,2vw,28px);line-height:1.35;letter-spacing:.02em">Три отделения и&nbsp;два антракта, живая музыка и&nbsp;номера друзей и&nbsp;семьи, а&nbsp;программа будет пополняться до&nbsp;самой премьеры.</p>
           </div>
     <div class="rv prog-paper" style="position:relative;z-index:1;margin:clamp(40px,5vw,70px) auto 0;max-width:600px;background:#fdfcfa;color:#1f1b1a;padding:clamp(34px,5vw,76px) clamp(22px,4.4vw,64px) clamp(34px,5vw,70px);box-shadow:0 30px 60px -20px rgba(0,0,0,.6);transform:rotate(-.6deg)">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:clamp(8px,1.2vw,16px);width:calc(100% - 2*clamp(8px,1.2vw,16px));height:calc(100% - 2*clamp(8px,1.2vw,16px));overflow:visible;pointer-events:none"><g fill="none" stroke="#1f1b1a" stroke-linecap="round" filter="url(#pencil)" opacity=".55"><path d="M-1 .6C30 -.2 70 1 101 .2M100.4 -1C100.9 30 99.8 70 100.6 101M101 99.5C70 100.2 30 99 -1 99.8M-.3 101C.2 70 -.6 30 .2 -1" stroke-width=".8" vector-effect="non-scaling-stroke"></path></g></svg>
@@ -318,9 +319,8 @@ p,label{text-wrap:pretty}.h,.s{text-wrap:balance}
 
 <!-- ЗАКУЛИСЬЕ -->
 <section style="position:relative;z-index:2;background:#fdfcfa;padding:clamp(70px,9vw,130px) clamp(22px,4vw,64px) 0">
-  <img class="lamp lamp-a" data-parallax="60" src="assets/lamp-a.webp" alt="" aria-hidden="true" style="--r:-8deg;right:max(12px,calc((100% - 1200px) / 2 - 104px));top:24px;width:clamp(54px,5.4vw,84px)">
   <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:24px clamp(24px,4vw,60px);align-items:flex-start">
-    <div class="stick-col" style="flex:1 1 260px;align-self:flex-start;position:sticky;top:110px;padding-top:clamp(20px,4vw,60px)"><p class="h" style="margin:0;font-size:clamp(44px,6vw,92px);line-height:.95;letter-spacing:.06em;text-transform:uppercase">Закулисье</p><p class="s" style="margin:6px 0 0;font-size:clamp(46px,4.6vw,70px);color:#4a0710">до&nbsp;премьеры</p><p style="margin:12px 0 0;max-width:300px">Как мы&nbsp;готовим премьеру: репетиции, примерки, ткани и&nbsp;эскизы.</p></div>
+    <div style="flex:1 1 260px;align-self:flex-start;padding-top:clamp(20px,4vw,60px)"><p class="h" style="margin:0;font-size:clamp(44px,6vw,92px);line-height:.95;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:flex-end;gap:.18em">Закулисье<img class="lamp-in" src="assets/lamp-a.webp" alt="" aria-hidden="true" style="height:1.1em;transform:translateY(.06em)"></p><p class="s" style="margin:6px 0 0;font-size:clamp(46px,4.6vw,70px);color:#4a0710">до&nbsp;премьеры</p><p style="margin:12px 0 0;max-width:300px">Как мы&nbsp;готовим премьеру: репетиции, примерки, ткани и&nbsp;эскизы.</p></div>
     <div class="rv" style="flex:2 1 460px;position:relative">
       <div class="bs-row" style="position:relative;display:flex;gap:0;align-items:flex-start;padding:0 12% 0 8%">
         <div style="flex:1 1 0;transform:rotate(-3deg);position:relative;z-index:1">
@@ -339,10 +339,9 @@ p,label{text-wrap:pretty}.h,.s{text-wrap:balance}
 
 <!-- КОСТЮМЕРНАЯ -->
 <section id="kostumernaya" style="position:relative;z-index:2;background:#fdfcfa;padding:clamp(80px,10vw,140px) clamp(22px,4vw,64px)">
-  <img class="lamp lamp-b" data-parallax="70" src="assets/lamp-b.webp" alt="" aria-hidden="true" style="--r:8deg;left:max(12px,calc((100% - 1200px) / 2 - 110px));top:40px;width:clamp(56px,5.6vw,88px)">
   <div style="max-width:1200px;margin:0 auto">
     <div class="rv" style="text-align:center">
-      <p class="h" style="margin:0;font-size:clamp(56px,8vw,128px);line-height:.92;letter-spacing:.02em">Костюмерная</p>
+      <p class="h" style="margin:0;font-size:clamp(56px,8vw,128px);line-height:.92;letter-spacing:.02em;display:flex;justify-content:center;align-items:flex-end;gap:.14em"><img class="lamp-in hide-m" src="assets/lamp-b.webp" alt="" aria-hidden="true" style="height:.9em;transform:translateY(.04em)">Костюмерная</p>
       <p class="l" style="margin:20px auto 0;max-width:560px;font-size:12px;line-height:1.9;letter-spacing:.11em">Три двери и&nbsp;три образа: светлое венчание, вечерний концерт и&nbsp;детали, которые соберут зал в&nbsp;одну сцену</p>
       <p class="s" style="margin:8px 0 0;font-size:clamp(48px,5vw,76px);color:#4a0710">загляните внутрь</p>
     </div>
@@ -356,7 +355,7 @@ p,label{text-wrap:pretty}.h,.s{text-wrap:balance}
               <p :style="`position:relative;margin:10px 0 0;font-size:14px;color:${d.ink}`">{{d.text}}</p>
             </div>
             <button class="door" @click="d.toggle" :aria-expanded="d.open" :aria-label="d.aria" :style="d.style">
-              <svg viewBox="0 0 200 300" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><path d="M10 10H190V290H10Z" data-fit data-d="M10 10L190 10L190 290L10 290Z" :fill="d.door" :data-door-fill="d.i"></path><g fill="none" stroke="#1f1b1a" stroke-linecap="round" stroke-linejoin="round" filter="url(#pencil)"><path data-draw="door" :data-door="d.i" data-part="0" data-d="M6 9C60 7 130 9.5 194 7.5L192.5 293C130 294.5 70 292 7.5 294L6 9" stroke-width="1.6"></path><path data-draw="door" :data-door="d.i" data-part="1" data-d="M11 5C70 4 140 6 190 4.6L196 288" stroke-width=".8" opacity=".55"></path><path data-draw="door" :data-door="d.i" data-part="1" data-d="M30 34C80 33 130 35 170 33.6L170.6 130C120 131 80 129.4 29.4 130.4L30 34" stroke-width="1.1"></path><path data-draw="door" :data-door="d.i" data-part="2" data-d="M29.6 156C80 155 130 157 170.4 155.6L170 268C120 269 80 267.4 30.4 268.4L29.6 156" stroke-width="1.1"></path><path data-draw="door" :data-door="d.i" data-part="3" data-d="M156 146C160.6 146 162 150 160 153C157.6 156.4 152.6 154.6 152.6 151C152.6 148 154 146 156 146" stroke-width="1.3"></path></g></svg>
+              <svg viewBox="0 0 200 300" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><path d="M10 10H190V290H10Z" data-fit data-d="M10 10L190 10L190 290L10 290Z" :fill="d.door" filter="url(#rough)" :data-door-fill="d.i"></path><g fill="none" stroke="#1f1b1a" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"><path data-draw="door" :data-door="d.i" data-part="0" data-d="M6 9C60 7 130 9.5 194 7.5L192.5 293C130 294.5 70 292 7.5 294L6 9" stroke-width="2.6"></path><path data-draw="door" :data-door="d.i" data-part="1" data-d="M11 5C70 4 140 6 190 4.6L196 288" stroke-width="1.1" opacity=".6"></path><path data-draw="door" :data-door="d.i" data-part="1" data-d="M30 34C80 33 130 35 170 33.6L170.6 130C120 131 80 129.4 29.4 130.4L30 34" stroke-width="1.9"></path><path data-draw="door" :data-door="d.i" data-part="2" data-d="M29.6 156C80 155 130 157 170.4 155.6L170 268C120 269 80 267.4 30.4 268.4L29.6 156" stroke-width="1.9"></path><path data-draw="door" :data-door="d.i" data-part="3" data-d="M156 146C160.6 146 162 150 160 153C157.6 156.4 152.6 154.6 152.6 151C152.6 148 154 146 156 146" stroke-width="2"></path></g></svg>
             </button>
           </div>
           <p class="l" style="margin:16px 0 0">{{d.label}}</p>
@@ -463,12 +462,11 @@ p,label{text-wrap:pretty}.h,.s{text-wrap:balance}
 
 <!-- ДЕТАЛИ -->
 <section class="pin-d" style="position:sticky;top:60px;z-index:1;background:#fdfcfa;padding:clamp(30px,4vw,60px) clamp(22px,4vw,64px) clamp(80px,10vw,130px)">
-  <img class="lamp lamp-c" data-parallax="50" src="assets/lamp-c.webp" alt="" aria-hidden="true" style="--r:-6deg;right:max(12px,calc((100% - 1200px) / 2 - 100px));top:-60px;width:clamp(50px,5vw,78px)">
   <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:clamp(28px,4vw,56px)">
     <div class="rv" style="border-top:1px solid #1f1b1a;padding-top:18px"><p class="h" style="margin:0;font-size:clamp(24px,2.2vw,30px);letter-spacing:.06em;text-transform:uppercase">Подарки</p><p style="margin:10px 0 0">Пожалуйста, без больших и&nbsp;тяжёлых подарков: нам будет непросто всё увезти.</p></div>
     <div class="rv" style="border-top:1px solid #1f1b1a;padding-top:18px"><p class="h" style="margin:0;font-size:clamp(24px,2.2vw,30px);letter-spacing:.06em;text-transform:uppercase">Цветы</p><p style="margin:10px 0 0">Вместо охапок цветов лучше ваши аплодисменты: букеты нам будет сложно сохранить.</p></div>
     <div class="rv" style="border-top:1px solid #1f1b1a;padding-top:18px"><p class="h" style="margin:0;font-size:clamp(24px,2.2vw,30px);letter-spacing:.06em;text-transform:uppercase">Гардероб</p><p style="margin:10px 0 0">У&nbsp;входа вас ждёт номерок, он&nbsp;же&nbsp;подскажет ваше место в&nbsp;зале.</p></div>
-    <div class="rv" style="border-top:1px solid #1f1b1a;padding-top:18px"><p class="h" style="margin:0;font-size:clamp(24px,2.2vw,30px);letter-spacing:.06em;text-transform:uppercase">Буфет</p><p style="margin:10px 0 0">Работает в&nbsp;каждом антракте. Меню держим в&nbsp;секрете до&nbsp;премьеры.</p></div>
+    <div class="rv" style="position:relative;border-top:1px solid #1f1b1a;padding-top:18px"><img class="lamp-in" src="assets/lamp-c.webp" alt="" aria-hidden="true" style="position:absolute;right:4px;bottom:100%;height:clamp(64px,6vw,86px)"><p class="h" style="margin:0;font-size:clamp(24px,2.2vw,30px);letter-spacing:.06em;text-transform:uppercase">Буфет</p><p style="margin:10px 0 0">Работает в&nbsp;каждом антракте. Меню держим в&nbsp;секрете до&nbsp;премьеры.</p></div>
   </div>
 </section>
 
@@ -523,10 +521,10 @@ class Component extends DCLogic {
     const days = Array.from({ length: 14 }, (_, i) => { const n = i + 5; const hl = n === 7 || n === 16; const on = this.state.day === n; const rg = rings[n] || ['', '', '0deg'];
       return { n: String(n), hl, lnc: this.state.cal ? (n === 7 ? 'go7' : 'go16') : 'wait', ...edge(i * 13 + 7), z: hl ? '2' : '1', ring: rg[0], ring2: rg[1], dly: n === 7 ? '2.3' : '0', dly2: n === 7 ? '3.4' : '1.4', sw: n === 7 ? '1.4' : '2.6', rot: rg[2], plain: !hl, on: String(on), ringOp: n === 7 ? '.45' : '1', numOp: n === 7 ? '.7' : '1', lab: n === 7 ? 'роспись' : 'концерт', labOp: n === 7 ? '.6' : '1', bg: on ? 'rgba(74,7,16,.06)' : 'transparent', aria: n + ' июля, подробнее', pick: () => this.setState({ day: n }) }; });
     const route = [
-      { img: 'assets/church.webp', time: '16:00', t: 'Венчание', d: nb('Храм Всех святых, в земле Российской просиявших. Только для своих.'), side: 'flex-start' },
-      { img: 'assets/foyer.webp', time: '17:30', t: 'Фойе', d: nb('Собираемся, поднимаем первые бокалы и закусываем бутербродом с икрой.'), side: 'flex-end' },
-      { img: 'assets/stage.webp', time: '18:00', t: 'Концерт', d: nb('Третий звонок, гаснет свет, поднимается занавес. Три отделения, около двух часов.'), side: 'flex-start' },
-      { img: 'assets/dance.webp', time: '20:00', t: 'Вечер для своих', d: nb('Музыка, разговоры, танцы для тех, кто захочет. Просто побыть вместе.'), side: 'flex-end' }
+      { img: 'assets/church.webp', time: '~16:00', t: 'Венчание', d: nb('Храм Всех святых, в земле Российской просиявших. Для самых близких'), heart: true, side: 'flex-start' },
+      { img: 'assets/foyer.webp', time: '~17:30', t: 'Фойе', d: nb('Встречаемся, обнимаемся и поднимаем первые бокалы. Адрес сообщим позже.'), side: 'flex-end' },
+      { img: 'assets/stage.webp', time: '~18:00', t: 'Концерт', d: nb('Третий звонок, гаснет свет, поднимается занавес: три отделения музыки и творчества. Адрес сообщим позже.'), side: 'flex-start' },
+      { img: 'assets/dance.webp', time: '~20:00', t: 'Вечер для своих', d: nb('Когда стихнут аплодисменты, остаёмся вместе: танцы, разговоры и музыка без спешки.'), side: 'flex-end' }
     ];
     const big = 'clamp(32px,3.8vw,56px)', mid = 'clamp(28px,3vw,42px)', sm = 'clamp(22px,2.2vw,30px)';
     const acts = [

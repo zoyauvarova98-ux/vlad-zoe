@@ -15,6 +15,21 @@ script = re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>', src, re.S).g
 props = json.loads(re.search(r"data-props='(.*?)'", src).group(1))
 
 exec(open(sys.argv[4]).read()) if len(sys.argv) > 4 else None
+import os
+if os.environ.get('DC_OUT'):
+    rev = {v: k for k, v in assets.items()}
+    extra = json.load(open(os.environ['DC_EXTRA'])) if os.environ.get('DC_EXTRA') else {}
+    def back(t):
+        for name, bid in extra.items(): t = t.replace('assets/' + name, '/_blob/' + bid)
+        for name, bid in rev.items(): t = t.replace('assets/' + name, '/_blob/' + bid)
+        return t
+    h = helmet.replace('<link href="assets/fonts/fonts.css" rel="stylesheet">', '<link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Forum&amp;family=Wix+Madefor+Text:wght@400;500&amp;family=Rubik:wght@300;400&amp;display=swap" rel="stylesheet">')
+    head = src[:src.index('<x-dc>')]
+    head = head.replace('</head>', '<script src="' + '/_blob/' + extra['app.js'] + '"></script>\n<script src="' + '/_blob/' + extra['anim.js'] + '"></script>\n</head>')
+    body = '<x-dc>\n<helmet>' + back(h) + '</helmet>\n' + (lambda t: t[:t.rindex('</div>')] + '<audio id="music" src="/_blob/' + extra['music.mp3'] + '" preload="metadata" loop=""></audio>\n' + t[t.rindex('</div>'):])(back(tpl)) + '\n</x-dc>\n'
+    tail = src[src.index('<script type="text/x-dc"'):].replace(re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>', src, re.S).group(1), '\n' + back(script).strip() + '\n')
+    open(os.environ['DC_OUT'], 'w', encoding='utf-8').write(head + body + tail)
+    print('dc written')
 # --- template ---
 tpl = re.sub(r'\s*hint-placeholder-(val|count)="[^"]*"', '', tpl)
 # bars live inside <svg>, where <template> would not work: put v-for on the <rect>
