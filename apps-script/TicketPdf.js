@@ -12,7 +12,7 @@ async function buildTicketsPdf(tickets, res) {
   doc.setTitle('Vlad & Zoe — билеты на премьеру');
   doc.setAuthor('Vlad & Zoe');
   const hj = await doc.embedFont(res.hj, { subset: false });
-  const marcellus = await doc.embedFont(res.marcellus, { subset: true });
+  const marcellus = await doc.embedFont(res.marcellus, { subset: false });
   const MM = 72 / 25.4, H = 297 * MM;
   const wine = rgb(0x4a / 255, 0x07 / 255, 0x10 / 255);
   const ink = rgb(0x1f / 255, 0x1b / 255, 0x1a / 255);
