@@ -69,7 +69,7 @@ page = f'''<!doctype html>
 </div>
 <audio id="music" src="assets/music.mp3" preload="none" loop></audio>
 <script src="assets/petite-vue.js"></script>
-<script src="app.js"></script>
+<script src="app.js"></script>\n<script src="assets/anim.js"></script>
 <script>
 class DCLogic {{
   constructor(p) {{ this.props = p || {{}}; this.state = {{}}; }}

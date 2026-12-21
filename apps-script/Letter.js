@@ -67,7 +67,7 @@ function buildLetterHtml(d) {
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid ${ink}"><tr><td style="padding-top:16px">
       <p style="margin:0;${label}">Организатор вечера</p>
       <p style="margin:6px 0 0;font:24px/1.2 ${serif};color:${wine}">Александра</p>
-      <p style="margin:6px 0 0;font:300 14px/1.55 ${sans};color:${ink}">${nb('С вопросами о дороге, времени и номерах пишите ей:')} <a href="https://wa.me/70000000000" style="color:${wine}">+7&nbsp;000&nbsp;000-00-00 · WhatsApp</a></p>
+      <p style="margin:6px 0 0;font:300 14px/1.55 ${sans};color:${ink}">${nb('С вопросами о дороге, времени и номерах пишите ей:')} <a href="https://wa.me/79994502695" style="color:${wine}">+7&nbsp;999&nbsp;450-26-95 · WhatsApp</a></p>
     </td></tr></table>
   </td></tr>
   <tr><td style="padding:18px 0 0"><img src="${site}assets/mail/sign.jpg" width="600" alt="До встречи в зале!" style="display:block;width:100%;height:auto;border:0;color:${wine};font:italic 24px ${serif};text-align:center"></td></tr>
