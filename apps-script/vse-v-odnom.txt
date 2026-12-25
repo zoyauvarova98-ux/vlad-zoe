@@ -210,13 +210,14 @@ function buildLetterHtml(d) {
   const nb = s => s.replace(/(^|[\s(«])([а-яёА-ЯЁ]{1,2})\s/g, '$1$2&nbsp;');
   const site = d.siteUrl.replace(/\/?$/, '/');
   const img = site + 'assets/mail/';
+  const v = '?v=3';   // новая версия картинок — почта не покажет старые из кэша
   const wine = '#4a0710', ink = '#1f1b1a', soft = '#7b726c';
   const head = "Marcellus, Forum, 'Helvetica Neue', Helvetica, Arial, sans-serif";
   const body = "'Wix Madefor Text', Rubik, 'Helvetica Neue', Helvetica, Arial, sans-serif";
   const label = `font:500 10px/1.6 ${body};letter-spacing:2px;text-transform:uppercase;color:${soft}`;
   const first = (d.tickets[0] && d.tickets[0].name || '').trim().split(/\s+/)[0] || '';
   const many = d.tickets.length > 1;
-  const pic = (file, alt, w, h) => `<img src="${img}${file}" width="${w}" alt="${alt}" style="display:block;width:100%;max-width:${w}px;height:auto;border:0;margin:0 auto">`;
+  const pic = (file, alt, w, h) => `<img src="${img}${file}${v}" width="${w}" alt="${alt}" style="display:block;width:100%;max-width:${w}px;height:auto;border:0;margin:0 auto">`;
   const divider = `<tr><td align="center" style="padding:0 40px">${pic('card-divider.png', '', 520, 16)}</td></tr>`;
 
   const guests = d.tickets.map((t, i) => `
@@ -252,7 +253,7 @@ function buildLetterHtml(d) {
 <div style="display:none;max-height:0;overflow:hidden">${many ? 'Ваши именные билеты' : 'Ваш именной билет'} на концерт Vlad &amp; Zoe — во вложении.</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff"><tr><td align="center" style="padding:0">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff">
-  <tr><td style="background:#3a050c"><a href="${site}"><img src="${img}${many ? 'header' : 'header-1'}.jpg" width="600" alt="Vlad &amp; Zoe — ${many ? 'ваши билеты' : 'ваш билет'} на премьеру" style="display:block;width:100%;height:auto;border:0;color:#fdfcfa;font:22px ${head}"></a></td></tr>
+  <tr><td style="background:#3a050c"><a href="${site}"><img src="${img}${many ? 'header' : 'header-1'}.jpg${v}" width="600" alt="Vlad &amp; Zoe — ${many ? 'ваши билеты' : 'ваш билет'} на премьеру" style="display:block;width:100%;height:auto;border:0;color:#fdfcfa;font:22px ${head}"></a></td></tr>
 
   <tr><td align="center" style="padding:40px 48px 0">
     <p style="margin:0;font:400 22px/1.3 ${head};letter-spacing:1px;color:${ink}">${first ? esc(first) + ', з' : 'З'}дравствуйте!</p>
@@ -277,7 +278,7 @@ function buildLetterHtml(d) {
     <p style="margin:8px 0 0;font:400 13px/1.6 ${body};color:${soft}">${nb('С вопросами о дороге, времени и номерах пишите ей')}<br><a href="https://wa.me/79994502695" style="color:${wine}">+7&nbsp;999&nbsp;450-26-95 · WhatsApp</a></p>
   </td></tr>
 
-  <tr><td style="padding:18px 0 0"><img src="${img}sign.jpg" width="600" alt="До встречи в зале!" style="display:block;width:100%;height:auto;border:0;color:${wine};font:24px ${head};text-align:center"></td></tr>
+  <tr><td style="padding:18px 0 0"><img src="${img}sign.jpg${v}" width="600" alt="До встречи в зале!" style="display:block;width:100%;height:auto;border:0;color:${wine};font:24px ${head};text-align:center"></td></tr>
   <tr><td align="center" style="padding:0 40px 32px;${label}">Влад и&nbsp;Зоя</td></tr>
 </table>
 </td></tr></table>
