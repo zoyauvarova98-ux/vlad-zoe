@@ -153,7 +153,7 @@ tpl = rep(tpl, '\n      <span class="l" style="flex:1 0 100%;margin-top:10px;opa
 script = rep(script, "{ img: 'assets/church.webp', time: '16:00', t: 'Венчание', d: nb('Храм Всех святых, в земле Российской просиявших. Только для своих.'), side: 'flex-start' }",
                      "{ img: 'assets/church.webp', time: '~16:00', t: 'Венчание', d: nb('Храм Всех святых, в земле Российской просиявших. Для самых близких'), heart: true, side: 'flex-start' }")
 script = rep(script, "time: '17:30', t: 'Фойе', d: nb('Собираемся, поднимаем первые бокалы и закусываем бутербродом с икрой.'),",
-                     "time: '~17:30', t: 'Фойе', d: nb('Встречаемся, обнимаемся и поднимаем первые бокалы. Адрес сообщим позже.'),")
+                     "time: '~17:30', t: 'Фойе', d: nb('Встречаемся, обнимаемся и ждём третьего звонка. Адрес сообщим позже.'),")
 script = rep(script, "time: '18:00', t: 'Концерт', d: nb('Третий звонок, гаснет свет, поднимается занавес. Три отделения, около двух часов.'),",
                      "time: '~18:00', t: 'Концерт', d: nb('Третий звонок, гаснет свет, поднимается занавес: три отделения музыки и творчества. Адрес сообщим позже.'),")
 script = rep(script, "time: '20:00', t: 'Вечер для своих', d: nb('Музыка, разговоры, танцы для тех, кто захочет. Просто побыть вместе.'),",
@@ -209,3 +209,10 @@ tpl = rep(tpl, 'object-fit:contain;flex:0 0 auto;background:#fdfcfa;mix-blend-mo
 script = rep(script, "addGuest: () => this.setState({ guests: [...this.state.guests, ''] }),",
              "addGuest: () => this.state.guests.length < 10 && this.setState({ guests: [...this.state.guests, ''] }), hideAdd: G.length >= 10,")
 tpl = rep(tpl, '<button type="button" onClick="{{addGuest}}" class="l"', '<button type="button" onClick="{{addGuest}}" hidden="{{hideAdd}}" class="l"')
+
+# ticket on the site: no "presents", July 2027, guest label centred, lighter paper
+tpl = rep(tpl, '<div style="display:flex;background:#efe9df;color:#1f1b1a;filter:drop-shadow', '<div style="display:flex;background:#f7f3ee;color:#1f1b1a;filter:drop-shadow')
+tpl = rep(tpl, '<p class="l" style="margin:0;font-size:9px">Vlad &amp; Zoe представляют</p>\n              <p class="h" style="margin:8px 0 0;', '<p class="h" style="margin:4px 0 0;')
+tpl = rep(tpl, '<p class="h" style="margin:2px 0 0;font-size:14px">16.07.27</p>', '<p class="h" style="margin:2px 0 0;font-size:14px">июль 2027</p>')
+tpl = rep(tpl, '<p class="s" style="margin:8px 0 0;font-size:clamp(34px,3.6vw,48px);color:#4a0710;min-height:1em">{{t.name}}</p>',
+          '<p class="l" style="margin:10px 0 0;font-size:8px;opacity:.6">гость</p><p class="s" style="margin:0;font-size:clamp(34px,3.6vw,48px);color:#4a0710;min-height:1em">{{t.name}}</p>')

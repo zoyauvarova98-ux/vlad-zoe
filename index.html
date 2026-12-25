@@ -374,17 +374,16 @@ p,label{text-wrap:pretty}.h,.s{text-wrap:balance}
       <div :style="`flex:1 1 440px;max-width:640px;display:grid;padding:${stackPad}`">
         <template v-for="t in tickets">
         <div class="tk" :style="t.st">
-          <div style="display:flex;background:#efe9df;color:#1f1b1a;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35));-webkit-mask:radial-gradient(circle at 0 50%,#0000 7px,#000 7.5px) 0 0/51% 18px repeat-y,radial-gradient(circle at 100% 50%,#0000 7px,#000 7.5px) 100% 0/51% 18px repeat-y;mask:radial-gradient(circle at 0 50%,#0000 7px,#000 7.5px) 0 0/51% 18px repeat-y,radial-gradient(circle at 100% 50%,#0000 7px,#000 7.5px) 100% 0/51% 18px repeat-y">
+          <div style="display:flex;background:#f7f3ee;color:#1f1b1a;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35));-webkit-mask:radial-gradient(circle at 0 50%,#0000 7px,#000 7.5px) 0 0/51% 18px repeat-y,radial-gradient(circle at 100% 50%,#0000 7px,#000 7.5px) 100% 0/51% 18px repeat-y;mask:radial-gradient(circle at 0 50%,#0000 7px,#000 7.5px) 0 0/51% 18px repeat-y,radial-gradient(circle at 100% 50%,#0000 7px,#000 7.5px) 100% 0/51% 18px repeat-y">
             <div style="flex:1 1 auto;margin:16px 0 16px 22px;padding:16px 18px;border:1px solid #1f1b1a;text-align:center;min-width:0">
-              <p class="l" style="margin:0;font-size:9px">Vlad &amp; Zoe представляют</p>
-              <p class="h" style="margin:8px 0 0;font-size:clamp(30px,3.6vw,48px);line-height:1;letter-spacing:.14em;text-transform:uppercase;color:#4a0710">Концерт</p>
+              <p class="h" style="margin:4px 0 0;font-size:clamp(30px,3.6vw,48px);line-height:1;letter-spacing:.14em;text-transform:uppercase;color:#4a0710">Концерт</p>
               <p class="s" style="margin:2px 0 0;font-size:clamp(34px,3.4vw,46px)">и&nbsp;вечер талантов</p>
               <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px;border-top:1px solid #1f1b1a">
-                <div style="padding:8px 4px;border-right:1px solid #1f1b1a"><p class="l" style="margin:0;font-size:8px;opacity:.6">Дата</p><p class="h" style="margin:2px 0 0;font-size:14px">16.07.27</p></div>
+                <div style="padding:8px 4px;border-right:1px solid #1f1b1a"><p class="l" style="margin:0;font-size:8px;opacity:.6">Дата</p><p class="h" style="margin:2px 0 0;font-size:14px">июль 2027</p></div>
                 <div style="padding:8px 4px;border-right:1px solid #1f1b1a"><p class="l" style="margin:0;font-size:8px;opacity:.6">Зал</p><p class="h" style="margin:2px 0 0;font-size:14px">Академгородок</p></div>
                 <div style="padding:8px 4px"><p class="l" style="margin:0;font-size:8px;opacity:.6">Место</p><p class="h" style="margin:2px 0 0;font-size:14px">партер</p></div>
               </div>
-              <p class="s" style="margin:8px 0 0;font-size:clamp(34px,3.6vw,48px);color:#4a0710;min-height:1em">{{t.name}}</p>
+              <p class="l" style="margin:10px 0 0;font-size:8px;opacity:.6">гость</p><p class="s" style="margin:0;font-size:clamp(34px,3.6vw,48px);color:#4a0710;min-height:1em">{{t.name}}</p>
             </div>
             <div style="flex:0 0 clamp(64px,7vw,84px);margin:16px 22px 16px 0;border:1px solid #1f1b1a;border-left:1px dashed #1f1b1a;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 0;box-sizing:border-box">
               <p class="h" style="margin:0;writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;letter-spacing:.3em;text-transform:uppercase">Вход</p>
@@ -522,7 +521,7 @@ class Component extends DCLogic {
       return { n: String(n), hl, lnc: this.state.cal ? (n === 7 ? 'go7' : 'go16') : 'wait', ...edge(i * 13 + 7), z: hl ? '2' : '1', ring: rg[0], ring2: rg[1], dly: n === 7 ? '2.3' : '0', dly2: n === 7 ? '3.4' : '1.4', sw: n === 7 ? '1.4' : '2.6', rot: rg[2], plain: !hl, on: String(on), ringOp: n === 7 ? '.45' : '1', numOp: n === 7 ? '.7' : '1', lab: n === 7 ? 'роспись' : 'концерт', labOp: n === 7 ? '.6' : '1', bg: on ? 'rgba(74,7,16,.06)' : 'transparent', aria: n + ' июля, подробнее', pick: () => this.setState({ day: n }) }; });
     const route = [
       { img: 'assets/church.webp', time: '~16:00', t: 'Венчание', d: nb('Храм Всех святых, в земле Российской просиявших. Для самых близких'), heart: true, side: 'flex-start' },
-      { img: 'assets/foyer.webp', time: '~17:30', t: 'Фойе', d: nb('Встречаемся, обнимаемся и поднимаем первые бокалы. Адрес сообщим позже.'), side: 'flex-end' },
+      { img: 'assets/foyer.webp', time: '~17:30', t: 'Фойе', d: nb('Встречаемся, обнимаемся и ждём третьего звонка. Адрес сообщим позже.'), side: 'flex-end' },
       { img: 'assets/stage.webp', time: '~18:00', t: 'Концерт', d: nb('Третий звонок, гаснет свет, поднимается занавес: три отделения музыки и творчества. Адрес сообщим позже.'), side: 'flex-start' },
       { img: 'assets/dance.webp', time: '~20:00', t: 'Вечер для своих', d: nb('Когда стихнут аплодисменты, остаёмся вместе: танцы, разговоры и музыка без спешки.'), side: 'flex-end' }
     ];

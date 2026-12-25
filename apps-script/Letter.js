@@ -11,7 +11,7 @@ function buildLetterHtml(d) {
   const nb = s => s.replace(/(^|[\s(«])([а-яёА-ЯЁ]{1,2})\s/g, '$1$2&nbsp;');
   const site = d.siteUrl.replace(/\/?$/, '/');
   const img = site + 'assets/mail/';
-  const v = '?v=3';   // новая версия картинок — почта не покажет старые из кэша
+  const v = '?v=4';   // новая версия картинок — почта не покажет старые из кэша
   const wine = '#4a0710', ink = '#1f1b1a', soft = '#7b726c';
   const head = "Marcellus, Forum, 'Helvetica Neue', Helvetica, Arial, sans-serif";
   const body = "'Wix Madefor Text', Rubik, 'Helvetica Neue', Helvetica, Arial, sans-serif";
@@ -35,7 +35,7 @@ function buildLetterHtml(d) {
       <p style="margin:8px 0 0;font:400 14px/1.6 ${body};color:${soft}">${nb('Вы записались: ')}${esc(d.genres.join(', ').toLowerCase())}.${d.act ? ' ' + esc(d.act.charAt(0).toUpperCase() + d.act.slice(1)).replace(/\.$/, '') + '.' : ''} ${nb('Номер до 3 минут. Мы напишем вам ближе к премьере, чтобы поставить его в программу.')}</p>
     </td></tr>` : '';
 
-  const afisha = [['~16:00', 'Венчание', 'Храм Всех святых, в земле Российской просиявших. Для самых близких'], ['~17:30', 'Фойе', 'Встречаемся и поднимаем первые бокалы'], ['~18:00', 'Концерт', 'Три отделения музыки и творчества'], ['~20:00', 'Вечер для своих', 'Танцы, разговоры и музыка без спешки']]
+  const afisha = [['~16:00', 'Венчание', 'Храм Всех святых, в земле Российской просиявших. Для самых близких'], ['~17:30', 'Фойе', 'Встречаемся и ждём третьего звонка'], ['~18:00', 'Концерт', 'Три отделения музыки и творчества'], ['~20:00', 'Вечер для своих', 'Танцы, разговоры и музыка без спешки']]
     .map(([t, h, s], i) => `
     ${i ? divider : ''}
     <tr><td align="center" style="padding:18px 56px 20px">
@@ -62,11 +62,11 @@ function buildLetterHtml(d) {
     ${d.hasPdf ? '' : `<p style="margin:10px 0 0;font:400 13px/1.5 ${body};color:${wine}">${nb('PDF не успел приложиться к этому письму, мы пришлём его отдельно.')}</p>`}
   </td></tr>
 
-  <tr><td align="center" style="padding:40px 40px 0">${pic('card-guests.png', 'В зале ждём — Vlad &amp; Zoe, 16.07.27, Академгородок', 520, 170)}</td></tr>
+  <tr><td align="center" style="padding:40px 40px 0">${pic('card-guests.png', 'В зале ждём — Vlad &amp; Zoe, июль 2027, Академгородок', 520, 170)}</td></tr>
   ${guests}
   ${stage}
 
-  <tr><td align="center" style="padding:44px 40px 0">${pic('card-afisha.png', 'Афиша дня, 16 июля 2027', 520, 120)}</td></tr>
+  <tr><td align="center" style="padding:44px 40px 0">${pic('card-afisha.png', 'Афиша дня, июль 2027', 520, 120)}</td></tr>
   ${afisha}
 
   <tr><td align="center" style="padding:30px 40px 0">

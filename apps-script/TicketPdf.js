@@ -26,7 +26,7 @@ async function buildTicketsPdf(tickets, res) {
     page.drawImage(bg, { x: 0, y: 0, width: 210 * MM, height: H });
     chunk.forEach((t, k) => {
       const L = res.layout[n][k];
-      // имя рукописным шрифтом; если длинное — чуть уменьшаем
+      // имя рукописным шрифтом по центру; если длинное — чуть уменьшаем
       let size = L.name.size * MM;
       const maxW = (L.name.maxW - 2) * MM;
       const name = String(t.name || '').trim();
@@ -35,7 +35,7 @@ async function buildTicketsPdf(tickets, res) {
       const gap = s => hj.widthOfTextAtSize(' ', s) * 0.45;
       const widthAt = s => words.reduce((w, wd) => w + hj.widthOfTextAtSize(wd, s), 0) + (words.length - 1) * gap(s);
       while (size > 4 * MM && widthAt(size) > maxW) size *= 0.94;
-      let x = L.name.x * MM;
+      let x = L.name.x * MM + (L.name.maxW * MM - widthAt(size)) / 2;   // имя по центру строки
       words.forEach(wd => {
         page.drawText(wd, { x, y: H - L.name.baseline * MM, size, font: hj, color: wine });
         x += hj.widthOfTextAtSize(wd, size) + gap(size);
