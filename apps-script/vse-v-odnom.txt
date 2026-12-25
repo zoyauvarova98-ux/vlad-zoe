@@ -275,7 +275,7 @@ function buildLetterHtml(d) {
   <tr><td align="center" style="padding:44px 48px 0">
     <p style="margin:0;${label}">организатор вечера</p>
     <p style="margin:6px 0 0;font:400 24px/1.2 ${head};letter-spacing:1px;color:${wine}">Александра</p>
-    <p style="margin:8px 0 0;font:400 13px/1.6 ${body};color:${soft}">${nb('С вопросами о дороге, времени и номерах пишите ей')}<br><a href="https://wa.me/79994502695" style="color:${wine}">+7&nbsp;999&nbsp;450-26-95 · WhatsApp</a></p>
+    <p style="margin:8px 0 0;font:400 13px/1.6 ${body};color:${soft}">${nb('О дороге, времени, номерах и сюрпризах пишите в WhatsApp')}<br><a href="https://wa.me/79994502695" style="color:${wine}">+7&nbsp;999&nbsp;450-26-95 · WhatsApp</a></p>
   </td></tr>
 
   <tr><td style="padding:18px 0 0"><img src="${img}sign.jpg${v}" width="600" alt="До встречи в зале!" style="display:block;width:100%;height:auto;border:0;color:${wine};font:24px ${head};text-align:center"></td></tr>

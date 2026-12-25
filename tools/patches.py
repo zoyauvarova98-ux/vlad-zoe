@@ -216,3 +216,7 @@ tpl = rep(tpl, '<p class="l" style="margin:0;font-size:9px">Vlad &amp; Zoe пр�
 tpl = rep(tpl, '<p class="h" style="margin:2px 0 0;font-size:14px">16.07.27</p>', '<p class="h" style="margin:2px 0 0;font-size:14px">июль 2027</p>')
 tpl = rep(tpl, '<p class="s" style="margin:8px 0 0;font-size:clamp(34px,3.6vw,48px);color:#4a0710;min-height:1em">{{t.name}}</p>',
           '<p class="l" style="margin:10px 0 0;font-size:8px;opacity:.6">гость</p><p class="s" style="margin:0;font-size:clamp(34px,3.6vw,48px);color:#4a0710;min-height:1em">{{t.name}}</p>')
+
+# organizer: polite wording
+tpl = rep(tpl, 'Наш организатор. С&nbsp;любыми вопросами о&nbsp;дороге, времени, номерах и&nbsp;сюрпризах смело пишите ей.',
+          'Наш организатор. О&nbsp;дороге, времени, номерах и&nbsp;сюрпризах пишите в&nbsp;WhatsApp.')
