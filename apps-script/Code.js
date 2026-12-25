@@ -10,7 +10,8 @@ const CONFIG = {
   SENDER_NAME: 'Vlad & Zoe',
   FIRST_TICKET_NO: 716,          // первый номер билета
   NOTIFY: true,                  // присылать вам письмо о каждой новой анкете
-  SHEET: 'Гости'
+  SHEET: 'Гости',
+  SHEET_ID: '13dHXouRLFpSqsQgt7CvvZ-sJmlr0BuJuP58BxGp0z0I'   // таблица «Vlad & Zoe — гости»
 };
 
 const HEADERS = ['Когда', 'Гость', '№ билета', 'Почта', 'Кто записал', 'Сцена', 'О номере', 'Письмо'];
@@ -48,8 +49,12 @@ function json_(o) {
 }
 
 // --- таблица ---------------------------------------------------------------
+function book_() {
+  return CONFIG.SHEET_ID ? SpreadsheetApp.openById(CONFIG.SHEET_ID) : SpreadsheetApp.getActive();
+}
+
 function sheet_() {
-  const ss = SpreadsheetApp.getActive();
+  const ss = book_();
   let sh = ss.getSheetByName(CONFIG.SHEET);
   if (!sh) {
     sh = ss.insertSheet(CONFIG.SHEET);
@@ -166,7 +171,7 @@ function notifyOwner_(tickets, mail, genres, act, status) {
     subject: 'Новый гость: ' + tickets.map(t => t.name).join(', '),
     body: 'Анкета с сайта.\n\nГости:\n' + names + '\n\nПочта: ' + mail +
       (genres.length ? '\nСцена: ' + genres.join(', ') : '') + (act ? '\nО номере: ' + act : '') +
-      '\n\nПисьмо гостю: ' + status + '\nТаблица: ' + SpreadsheetApp.getActive().getUrl()
+      '\n\nПисьмо гостю: ' + status + '\nТаблица: ' + book_().getUrl()
   });
 }
 
@@ -174,27 +179,18 @@ function notifyOwner_(tickets, mail, genres, act, status) {
 /** Запустите один раз из редактора: даст разрешения и пришлёт тестовое письмо вам. */
 function testSend() {
   const me = Session.getEffectiveUser().getEmail();
-  sendTickets_(me, [{ name: 'Анна Иванова', no: '0000' }, { name: 'Пётр Иванов', no: '0001' }], ['Песня'], 'песня под гитару')
+  sendTickets_(me, [{ name: 'Анна Иванова', no: '0000' }], ['Песня'], 'песня под гитару')
     .then(status => Logger.log('Тестовое письмо на ' + me + ': ' + status));
 }
 
-/** Меню в таблице: повторно отправить билеты гостям из выделенных строк. */
-function onOpen() {
-  SpreadsheetApp.getUi().createMenu('Концерт')
-    .addItem('Отправить билеты повторно (выделенные строки)', 'resendSelected')
-    .addToUi();
-}
-
-function resendSelected() {
+/** Повторно отправить билет: впишите номера строк из таблицы и нажмите «Выполнить». */
+function resendRows() {
+  const ROWS = [2];   // например [5, 7]
   const sh = sheet_();
-  const range = sh.getActiveRange();
-  if (!range || range.getRow() < 2) return SpreadsheetApp.getUi().alert('Выделите строки с гостями.');
-  const rows = sh.getRange(range.getRow(), 1, range.getNumRows(), HEADERS.length).getValues();
-  const byMail = {};
-  rows.forEach((r, i) => {
-    const mail = r[3]; if (!mail) return;
-    (byMail[mail] = byMail[mail] || []).push({ name: r[1], no: String(r[2]).replace(/^'/, ''), row: range.getRow() + i });
+  ROWS.forEach(row => {
+    const r = sh.getRange(row, 1, 1, HEADERS.length).getValues()[0];
+    if (!r[3]) return;
+    const t = [{ name: r[1], no: String(r[2]).replace(/^'/, ''), row }];
+    sendTickets_(r[3], t, [], '').then(st => markStatus_(t, st + ' (повторно)'));
   });
-  Object.keys(byMail).forEach(mail => sendTickets_(mail, byMail[mail], [], '').then(st => markStatus_(byMail[mail], st + ' (повторно)')));
-  SpreadsheetApp.getActive().toast('Отправляем на ' + Object.keys(byMail).length + ' адрес(а). Статус появится в колонке «Письмо».');
 }
