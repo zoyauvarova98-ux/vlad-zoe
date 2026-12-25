@@ -44,11 +44,11 @@
   // Анкета → Google Таблица → письмо с билетами
   window.__sendForm = async function (comp, form) {
     const st = comp.state;
-    const guests = st.guests.map(s => s.trim()).filter(Boolean).slice(0, 1);
+    const guests = st.guests.map(s => s.trim()).filter(Boolean).slice(0, 10);
     const mail = (form.querySelector('[name=mail]') || {}).value || '';
     const act = (form.querySelector('[name=act]') || {}).value || '';
     const bot = (form.querySelector('[name=website]') || {}).value || '';
-    if (!guests.length) return comp.setState({ formError: 'Впишите, пожалуйста, имя и фамилию.' });
+    if (!guests.length) return comp.setState({ formError: 'Впишите, пожалуйста, хотя бы одно имя.' });
     if (!/^\S+@\S+\.\S+$/.test(mail.trim())) return comp.setState({ formError: 'Проверьте адрес почты: на него придут билеты.' });
 
     const genres = Object.keys(st.genres).filter(k => st.genres[k]);

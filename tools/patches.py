@@ -204,6 +204,3 @@ helmet = rep(helmet, ' .host-row>div{flex:none!important}', ' .pin-d .lamp-in{he
 # afisha drawings: no paper box behind them, so the line shows through the white
 tpl = rep(tpl, 'object-fit:contain;flex:0 0 auto;background:#fdfcfa;mix-blend-mode:multiply">', 'object-fit:contain;flex:0 0 auto;mix-blend-mode:multiply">')
 
-# ======== round 5: one personal ticket per form, no extra guests ========
-tpl = rep(tpl, '<button type="button" onClick="{{addGuest}}" class="l" style="align-self:flex-start;min-height:44px;background:none;border:0;color:#ecd0d0;cursor:pointer;padding:0">+ добавить гостя</button>', '')
-script = rep(script, "label: i === 0 ? 'Ваше имя' : 'Гость ' + (i + 1),", "label: 'Ваше имя и фамилия',")

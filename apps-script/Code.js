@@ -21,7 +21,7 @@ function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents);
     if (d.website) return json_({ ok: true });                       // бот
-    const guests = (d.guests || []).map(s => String(s).trim().slice(0, 80)).filter(Boolean).slice(0, 1);
+    const guests = (d.guests || []).map(s => String(s).trim().slice(0, 80)).filter(Boolean).slice(0, 10);
     const mail = String(d.mail || '').trim().slice(0, 120);
     if (!guests.length || !/^\S+@\S+\.\S+$/.test(mail)) return json_({ ok: false, error: 'bad input' });
     const genres = (d.genres || []).map(String).slice(0, 20);
@@ -179,7 +179,7 @@ function notifyOwner_(tickets, mail, genres, act, status) {
 /** Запустите один раз из редактора: даст разрешения и пришлёт тестовое письмо вам. */
 function testSend() {
   const me = Session.getEffectiveUser().getEmail();
-  sendTickets_(me, [{ name: 'Анна Иванова', no: '0000' }], ['Песня'], 'песня под гитару')
+  sendTickets_(me, [{ name: 'Анна Иванова', no: '0000' }, { name: 'Пётр Иванов', no: '0001' }], ['Песня'], 'песня под гитару')
     .then(status => Logger.log('Тестовое письмо на ' + me + ': ' + status));
 }
 
