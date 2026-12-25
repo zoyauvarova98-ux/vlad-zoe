@@ -204,3 +204,8 @@ helmet = rep(helmet, ' .host-row>div{flex:none!important}', ' .pin-d .lamp-in{he
 # afisha drawings: no paper box behind them, so the line shows through the white
 tpl = rep(tpl, 'object-fit:contain;flex:0 0 auto;background:#fdfcfa;mix-blend-mode:multiply">', 'object-fit:contain;flex:0 0 auto;mix-blend-mode:multiply">')
 
+
+# up to 10 guests per form (the script takes 10); the add button hides at 10
+script = rep(script, "addGuest: () => this.setState({ guests: [...this.state.guests, ''] }),",
+             "addGuest: () => this.state.guests.length < 10 && this.setState({ guests: [...this.state.guests, ''] }), hideAdd: G.length >= 10,")
+tpl = rep(tpl, '<button type="button" onClick="{{addGuest}}" class="l"', '<button type="button" onClick="{{addGuest}}" hidden="{{hideAdd}}" class="l"')
