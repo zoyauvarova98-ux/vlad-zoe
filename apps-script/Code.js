@@ -20,7 +20,7 @@ function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents);
     if (d.website) return json_({ ok: true });                       // бот
-    const guests = (d.guests || []).map(s => String(s).trim().slice(0, 80)).filter(Boolean).slice(0, 15);
+    const guests = (d.guests || []).map(s => String(s).trim().slice(0, 80)).filter(Boolean).slice(0, 1);
     const mail = String(d.mail || '').trim().slice(0, 120);
     if (!guests.length || !/^\S+@\S+\.\S+$/.test(mail)) return json_({ ok: false, error: 'bad input' });
     const genres = (d.genres || []).map(String).slice(0, 20);

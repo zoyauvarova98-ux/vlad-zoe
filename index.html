@@ -403,7 +403,7 @@ p,label{text-wrap:pretty}.h,.s{text-wrap:balance}
               <template v-for="g in guestFields">
                 <div style="display:flex;gap:10px;align-items:flex-end"><label class="l" style="flex:1">{{g.label}}<input :id="g.id" :value="g.val" @input="g.input" :required="g.req" autocomplete="name" placeholder="имя и фамилия"></label><template v-if="g.canDel"><button type="button" @click="g.del" aria-label="Убрать гостя" style="min-width:44px;min-height:44px;background:none;border:1px solid rgba(250,248,244,.4);border-radius:50%;color:inherit;cursor:pointer">×</button></template></div>
               </template>
-              <button type="button" @click="addGuest" class="l" style="align-self:flex-start;min-height:44px;background:none;border:0;color:#ecd0d0;cursor:pointer;padding:0">+ добавить гостя</button>
+              
             </div>
             <label aria-hidden="true" style="position:absolute;left:-9999px">Не заполняйте<input name="website" tabindex="-1" autocomplete="off"></label>
             <label class="l">Почта для билетов<input id="v3-mail" name="mail" type="email" autocomplete="email" required placeholder="name@mail.ru"></label>
@@ -550,7 +550,7 @@ class Component extends DCLogic {
     const anyGenre = Object.values(this.state.genres).some(Boolean);
     const viewer = this.state.stage === 3 && !anyGenre;
     const G = this.state.guests;
-    const guestFields = G.map((v, i) => ({ id: 'v3-guest-' + i, val: v, label: i === 0 ? 'Ваше имя' : 'Гость ' + (i + 1), canDel: i > 0, req: i === 0,
+    const guestFields = G.map((v, i) => ({ id: 'v3-guest-' + i, val: v, label: 'Ваше имя и фамилия', canDel: i > 0, req: i === 0,
       input: e => { const n = [...this.state.guests]; n[i] = e.target.value; this.setState({ guests: n }); },
       del: () => this.setState({ guests: this.state.guests.filter((_, k) => k !== i) }) }));
     const shown = G.slice(0, 4);
