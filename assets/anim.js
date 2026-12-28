@@ -18,19 +18,19 @@
     document.querySelectorAll('.rv').forEach(el => {
       const an = el.animate([{ opacity: 0, transform: 'translateY(46px)' }, { opacity: 1, transform: 'none' }], { duration: 1000, fill: 'both', easing: 'cubic-bezier(.2,.6,.3,1)' });
       an.pause();
-      items.push({ an, upd: () => { an.currentTime = 1000 * progress(el, 1, .86); } });
+      items.push({ an, upd: () => setT(an, 1000 * progress(el, 1, .86)) });
     });
     document.querySelectorAll('.open-up').forEach(el => {
       const an = el.animate([{ clipPath: 'inset(0 6% 0 6% round 0 0 36px 36px)' }, { clipPath: 'inset(0 0 0 0 round 0)' }], { duration: 1000, fill: 'both' });
       an.pause();
-      items.push({ an, upd: () => { an.currentTime = 1000 * progress(el, 1, .35); } });
+      items.push({ an, upd: () => setT(an, 1000 * progress(el, 1, .35)) });
     });
     document.querySelectorAll('.dr').forEach(el => {
       const rev = getComputedStyle(el).animationDirection === 'reverse' || el.style.animationDirection === 'reverse';
       const k = [{ transform: 'translateX(-6%)' }, { transform: 'translateX(4%)' }];
       const an = el.animate(rev ? k.reverse() : k, { duration: 1000, fill: 'both' });
       an.pause();
-      items.push({ an, upd: () => { const r = el.getBoundingClientRect(); an.currentTime = 1000 * clamp((vh() - r.top) / (vh() + r.height)); } });
+      items.push({ an, upd: () => { const r = el.getBoundingClientRect(); setT(an, 1000 * clamp((vh() - r.top) / (vh() + r.height))); } });
     });
     document.querySelectorAll('[data-parallax]').forEach(el => {
       const amp = Number(el.dataset.parallax) || 50;
@@ -66,7 +66,7 @@
       // кончик линии идёт чуть ниже середины экрана: рисуется ровно там, куда смотрите
       if (!o.an) return;
       const r = o.p.ownerSVGElement.getBoundingClientRect();
-      o.an.currentTime = 1000 * clamp((vh() * .62 - r.top) / Math.max(r.height, 1));
+      setT(o.an, 1000 * clamp((vh() * .62 - r.top) / Math.max(r.height, 1)));
     } }));
     // кружки вокруг дат — когда календарь на экране
     once(document.getElementById('daty'), () => drawn.filter(o => o.kind === 'cal').forEach(o => play(o, 1700, Number(o.p.dataset.delay || 0) * 1000)));
@@ -124,6 +124,8 @@
 
   let ticking = false;
   function update() { ticking = false; items.forEach(i => i.upd()); }
+  // не трогаем анимацию, если её положение не изменилось: меньше работы браузеру при прокрутке
+  const setT = (an, t) => { t = Math.round(t); if (an._t !== t) { an._t = t; an.currentTime = t; } };
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
 
   function start() {

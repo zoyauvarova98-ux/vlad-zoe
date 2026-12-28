@@ -220,3 +220,21 @@ tpl = rep(tpl, '<p class="s" style="margin:8px 0 0;font-size:clamp(34px,3.6vw,48
 # organizer: polite wording
 tpl = rep(tpl, 'Наш организатор. С&nbsp;любыми вопросами о&nbsp;дороге, времени, номерах и&nbsp;сюрпризах смело пишите ей.',
           'Наш организатор. О&nbsp;дороге, времени, номерах и&nbsp;сюрпризах пишите в&nbsp;WhatsApp.')
+
+# ======== round 6 (28 Dec) ========
+# video: frame both of us a bit higher and more to the centre
+tpl = rep(tpl, '<video src="assets/perform.mp4" poster="assets/perform-poster.jpg" autoplay="" muted="" loop="" playsinline="" aria-label="Зоя поёт на сцене под гитару" style="display:block;width:100%;aspect-ratio:4 / 5;object-fit:cover;filter:contrast(1.05)"></video>',
+          '<div style="overflow:hidden;aspect-ratio:4 / 5"><video src="assets/perform.mp4" poster="assets/perform-poster.jpg" autoplay="" muted="" loop="" playsinline="" aria-label="Зоя и Влад на сцене: песня под гитару" style="display:block;width:100%;height:100%;object-fit:cover;filter:contrast(1.05);transform:scale(1.14);transform-origin:72% 92%"></video></div>')
+tpl = rep(tpl, 'зрители нам так&nbsp;же дороги.', 'зрители нам также дороги.')
+tpl = rep(tpl, 'Как мы&nbsp;готовим премьеру: репетиции, примерки, ткани и&nbsp;эскизы.', 'Мы уже готовим программу!')
+tpl = rep(tpl, 'Три двери и&nbsp;три образа: светлое венчание, вечерний концерт и&nbsp;детали, которые соберут зал в&nbsp;одну сцену',
+          'Три двери для образов: светлое венчание, вечерний концерт и&nbsp;детали, которые помогут нам быть красивыми на&nbsp;фотографиях)')
+script = rep(script, "d: nb('Храм Всех святых, в земле Российской просиявших. Для самых близких'),",
+                     "d: nb('Храм Всех святых, ул. Терешковой, 35, Академгородок, Новосибирск. Для самых близких'),")
+# buffet lamp: stands next to the title instead of floating at the edge
+tpl = rep(tpl, '<img class="lamp-in" src="assets/lamp-c.webp" alt="" aria-hidden="true" style="position:absolute;right:4px;bottom:100%;height:clamp(64px,6vw,86px)"><p class="h" style="margin:0;font-size:clamp(24px,2.2vw,30px);letter-spacing:.06em;text-transform:uppercase">Буфет</p>',
+          '<p class="h" style="margin:0;font-size:clamp(24px,2.2vw,30px);letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:flex-end;gap:.3em">Буфет<img class="lamp-in" src="assets/lamp-c.webp" alt="" aria-hidden="true" style="height:1.9em;margin-top:-1em;transform:translateY(.12em)"></p>')
+helmet = rep(helmet, ' .pin-d .lamp-in{height:46px!important}', '')
+# phones and in-app browsers (Telegram): no endlessly repainting glow filters while scrolling
+helmet = rep(helmet, '.lamp-in{display:block;flex:none;width:auto;animation:glow 3.4s ease-in-out infinite alternate}',
+             '.lamp-in{display:block;flex:none;width:auto;animation:glow 3.4s ease-in-out infinite alternate}\n@media (hover:none),(max-width:700px){.lamp-in{animation:none;filter:drop-shadow(0 4px 12px rgba(255,190,110,.55))}}')

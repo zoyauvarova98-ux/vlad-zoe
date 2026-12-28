@@ -69,7 +69,7 @@ a{color:#4a0710}a:hover{color:#2a0308}
  .bs-line{height:60px!important;margin-top:24px!important}
  .doors{flex-direction:column;align-items:center;gap:34px!important}.doors>div{flex:none!important;width:min(190px,52vw)}
  .host-pic{max-width:160px!important;order:-1;align-self:center}
- .pin-d .lamp-in{height:46px!important}.host-row>div{flex:none!important}.host-row{text-align:center}.host-links{justify-content:center}.host-row .host-line{margin:0 auto}
+.host-row>div{flex:none!important}.host-row{text-align:center}.host-links{justify-content:center}.host-row .host-line{margin:0 auto}
  .sec{padding-inline:24px!important}
 }
 .cal-m{display:none}
@@ -78,6 +78,7 @@ a{color:#4a0710}a:hover{color:#2a0308}
 @keyframes glow{from{filter:drop-shadow(0 0 0 rgba(255,196,120,0))}to{filter:drop-shadow(0 6px 18px rgba(255,190,110,.75))}}
 
 .lamp-in{display:block;flex:none;width:auto;animation:glow 3.4s ease-in-out infinite alternate}
+@media (hover:none),(max-width:700px){.lamp-in{animation:none;filter:drop-shadow(0 4px 12px rgba(255,190,110,.55))}}
 @keyframes lampin{from{opacity:0;transform:translateY(-40px)}to{opacity:1;transform:none}}
 .pg{position:absolute;inset:-3px;width:calc(100% + 6px);height:calc(100% + 6px);overflow:visible;pointer-events:none}
 @media (max-width:700px){
@@ -304,12 +305,12 @@ p,label{text-wrap:pretty}.h,.s{text-wrap:balance}
     </div>
     <div class="rv" style="margin-top:clamp(56px,7vw,100px);display:flex;flex-wrap:wrap;gap:32px clamp(32px,6vw,90px);align-items:center">
       <div class="vid" style="flex:0 1 380px;width:100%;max-width:380px;position:relative">
-        <video src="assets/perform.mp4" poster="assets/perform-poster.jpg" autoplay="" muted="" loop="" playsinline="" aria-label="Зоя поёт на сцене под гитару" style="display:block;width:100%;aspect-ratio:4 / 5;object-fit:cover;filter:contrast(1.05)"></video>
+        <div style="overflow:hidden;aspect-ratio:4 / 5"><video src="assets/perform.mp4" poster="assets/perform-poster.jpg" autoplay="" muted="" loop="" playsinline="" aria-label="Зоя и Влад на сцене: песня под гитару" style="display:block;width:100%;height:100%;object-fit:cover;filter:contrast(1.05);transform:scale(1.14);transform-origin:72% 92%"></video></div>
         <p class="l" style="margin:10px 0 0;font-size:9px;opacity:.55">Зоя и&nbsp;Влад · выступление</p>
       </div>
       <div style="flex:1 1 420px">
         <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0 18px"><span class="h" style="font-size:clamp(40px,5vw,72px);line-height:.95;letter-spacing:.06em;text-transform:uppercase">Выход</span><span class="s" style="font-size:clamp(46px,5vw,78px);color:#fdfcfa;opacity:.85">на&nbsp;сцену</span></div>
-        <p style="margin:18px 0 0;color:#d4ccc5;max-width:520px">Сцена открыта для всех, кому захочется: спеть, сыграть, прочитать или придумать что-то своё. А&nbsp;если выступать не&nbsp;хочется, просто приходите смотреть: зрители нам так&nbsp;же дороги.</p>
+        <p style="margin:18px 0 0;color:#d4ccc5;max-width:520px">Сцена открыта для всех, кому захочется: спеть, сыграть, прочитать или придумать что-то своё. А&nbsp;если выступать не&nbsp;хочется, просто приходите смотреть: зрители нам также дороги.</p>
         <p class="l" style="margin:16px 0 0;line-height:2;color:#f5f1eb;max-width:560px">песня · инструмент · танец · своя группа · тост · фокус · лекция · и&nbsp;не&nbsp;только</p>
         <a href="#bilet" class="l" style="margin-top:24px;min-height:50px;display:inline-flex;align-items:center;padding:0 30px;background:#fdfcfa;color:#1c1817;border-radius:99px;text-decoration:none">Предложить номер</a>
       </div>
@@ -320,7 +321,7 @@ p,label{text-wrap:pretty}.h,.s{text-wrap:balance}
 <!-- ЗАКУЛИСЬЕ -->
 <section style="position:relative;z-index:2;background:#fdfcfa;padding:clamp(70px,9vw,130px) clamp(22px,4vw,64px) 0">
   <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:24px clamp(24px,4vw,60px);align-items:flex-start">
-    <div style="flex:1 1 260px;align-self:flex-start;padding-top:clamp(20px,4vw,60px)"><p class="h" style="margin:0;font-size:clamp(44px,6vw,92px);line-height:.95;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:flex-end;gap:.18em">Закулисье<img class="lamp-in" src="assets/lamp-a.webp" alt="" aria-hidden="true" style="height:1.1em;transform:translateY(.06em)"></p><p class="s" style="margin:6px 0 0;font-size:clamp(46px,4.6vw,70px);color:#4a0710">до&nbsp;премьеры</p><p style="margin:12px 0 0;max-width:300px">Как мы&nbsp;готовим премьеру: репетиции, примерки, ткани и&nbsp;эскизы.</p></div>
+    <div style="flex:1 1 260px;align-self:flex-start;padding-top:clamp(20px,4vw,60px)"><p class="h" style="margin:0;font-size:clamp(44px,6vw,92px);line-height:.95;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:flex-end;gap:.18em">Закулисье<img class="lamp-in" src="assets/lamp-a.webp" alt="" aria-hidden="true" style="height:1.1em;transform:translateY(.06em)"></p><p class="s" style="margin:6px 0 0;font-size:clamp(46px,4.6vw,70px);color:#4a0710">до&nbsp;премьеры</p><p style="margin:12px 0 0;max-width:300px">Мы уже готовим программу!</p></div>
     <div class="rv" style="flex:2 1 460px;position:relative">
       <div class="bs-row" style="position:relative;display:flex;gap:0;align-items:flex-start;padding:0 12% 0 8%">
         <div style="flex:1 1 0;transform:rotate(-3deg);position:relative;z-index:1">
@@ -342,7 +343,7 @@ p,label{text-wrap:pretty}.h,.s{text-wrap:balance}
   <div style="max-width:1200px;margin:0 auto">
     <div class="rv" style="text-align:center">
       <p class="h" style="margin:0;font-size:clamp(56px,8vw,128px);line-height:.92;letter-spacing:.02em;display:flex;justify-content:center;align-items:flex-end;gap:.14em"><img class="lamp-in hide-m" src="assets/lamp-b.webp" alt="" aria-hidden="true" style="height:.9em;transform:translateY(.04em)">Костюмерная</p>
-      <p class="l" style="margin:20px auto 0;max-width:560px;font-size:12px;line-height:1.9;letter-spacing:.11em">Три двери и&nbsp;три образа: светлое венчание, вечерний концерт и&nbsp;детали, которые соберут зал в&nbsp;одну сцену</p>
+      <p class="l" style="margin:20px auto 0;max-width:560px;font-size:12px;line-height:1.9;letter-spacing:.11em">Три двери для образов: светлое венчание, вечерний концерт и&nbsp;детали, которые помогут нам быть красивыми на&nbsp;фотографиях)</p>
       <p class="s" style="margin:8px 0 0;font-size:clamp(48px,5vw,76px);color:#4a0710">загляните внутрь</p>
     </div>
     <div class="doors" data-doors style="display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(28px,4vw,64px);margin-top:clamp(40px,5vw,70px)">
@@ -465,7 +466,7 @@ p,label{text-wrap:pretty}.h,.s{text-wrap:balance}
     <div class="rv" style="border-top:1px solid #1f1b1a;padding-top:18px"><p class="h" style="margin:0;font-size:clamp(24px,2.2vw,30px);letter-spacing:.06em;text-transform:uppercase">Подарки</p><p style="margin:10px 0 0">Пожалуйста, без больших и&nbsp;тяжёлых подарков: нам будет непросто всё увезти.</p></div>
     <div class="rv" style="border-top:1px solid #1f1b1a;padding-top:18px"><p class="h" style="margin:0;font-size:clamp(24px,2.2vw,30px);letter-spacing:.06em;text-transform:uppercase">Цветы</p><p style="margin:10px 0 0">Вместо охапок цветов лучше ваши аплодисменты: букеты нам будет сложно сохранить.</p></div>
     <div class="rv" style="border-top:1px solid #1f1b1a;padding-top:18px"><p class="h" style="margin:0;font-size:clamp(24px,2.2vw,30px);letter-spacing:.06em;text-transform:uppercase">Гардероб</p><p style="margin:10px 0 0">У&nbsp;входа вас ждёт номерок, он&nbsp;же&nbsp;подскажет ваше место в&nbsp;зале.</p></div>
-    <div class="rv" style="position:relative;border-top:1px solid #1f1b1a;padding-top:18px"><img class="lamp-in" src="assets/lamp-c.webp" alt="" aria-hidden="true" style="position:absolute;right:4px;bottom:100%;height:clamp(64px,6vw,86px)"><p class="h" style="margin:0;font-size:clamp(24px,2.2vw,30px);letter-spacing:.06em;text-transform:uppercase">Буфет</p><p style="margin:10px 0 0">Работает в&nbsp;каждом антракте. Меню держим в&nbsp;секрете до&nbsp;премьеры.</p></div>
+    <div class="rv" style="position:relative;border-top:1px solid #1f1b1a;padding-top:18px"><p class="h" style="margin:0;font-size:clamp(24px,2.2vw,30px);letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:flex-end;gap:.3em">Буфет<img class="lamp-in" src="assets/lamp-c.webp" alt="" aria-hidden="true" style="height:1.9em;margin-top:-1em;transform:translateY(.12em)"></p><p style="margin:10px 0 0">Работает в&nbsp;каждом антракте. Меню держим в&nbsp;секрете до&nbsp;премьеры.</p></div>
   </div>
 </section>
 
@@ -520,7 +521,7 @@ class Component extends DCLogic {
     const days = Array.from({ length: 14 }, (_, i) => { const n = i + 5; const hl = n === 7 || n === 16; const on = this.state.day === n; const rg = rings[n] || ['', '', '0deg'];
       return { n: String(n), hl, lnc: this.state.cal ? (n === 7 ? 'go7' : 'go16') : 'wait', ...edge(i * 13 + 7), z: hl ? '2' : '1', ring: rg[0], ring2: rg[1], dly: n === 7 ? '2.3' : '0', dly2: n === 7 ? '3.4' : '1.4', sw: n === 7 ? '1.4' : '2.6', rot: rg[2], plain: !hl, on: String(on), ringOp: n === 7 ? '.45' : '1', numOp: n === 7 ? '.7' : '1', lab: n === 7 ? 'роспись' : 'концерт', labOp: n === 7 ? '.6' : '1', bg: on ? 'rgba(74,7,16,.06)' : 'transparent', aria: n + ' июля, подробнее', pick: () => this.setState({ day: n }) }; });
     const route = [
-      { img: 'assets/church.webp', time: '~16:00', t: 'Венчание', d: nb('Храм Всех святых, в земле Российской просиявших. Для самых близких'), heart: true, side: 'flex-start' },
+      { img: 'assets/church.webp', time: '~16:00', t: 'Венчание', d: nb('Храм Всех святых, ул. Терешковой, 35, Академгородок, Новосибирск. Для самых близких'), heart: true, side: 'flex-start' },
       { img: 'assets/foyer.webp', time: '~17:30', t: 'Фойе', d: nb('Встречаемся, обнимаемся и ждём третьего звонка. Адрес сообщим позже.'), side: 'flex-end' },
       { img: 'assets/stage.webp', time: '~18:00', t: 'Концерт', d: nb('Третий звонок, гаснет свет, поднимается занавес: три отделения вместе с вами. Адрес сообщим позже.'), side: 'flex-start' },
       { img: 'assets/dance.webp', time: '~20:00', t: 'Вечер для своих', d: nb('Когда стихнут аплодисменты, остаёмся вместе: танцы, разговоры и вкусный торт.'), side: 'flex-end' }
